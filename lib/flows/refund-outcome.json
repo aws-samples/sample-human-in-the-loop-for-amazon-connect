@@ -1,0 +1,461 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "0486f9a0-7232-4de3-bddf-d9809cedf9a2",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 40,
+      "y": 40
+    },
+    "ActionMetadata": {
+      "0486f9a0-7232-4de3-bddf-d9809cedf9a2": {
+        "position": {
+          "x": 160,
+          "y": 40
+        }
+      },
+      "5a95b30c-1e1a-4233-8006-6603b8d1dd83": {
+        "position": {
+          "x": 400,
+          "y": 40
+        }
+      },
+      "d58690d7-7a4e-4a59-af45-80520414ad10": {
+        "position": {
+          "x": 640,
+          "y": 40
+        }
+      },
+      "0f2d9946-5fa6-4985-84fd-e0afd1dbe2db": {
+        "position": {
+          "x": 880,
+          "y": 40
+        }
+      },
+      "2cadd49f-acd5-48cf-9622-8d3829583d7d": {
+        "position": {
+          "x": 160,
+          "y": 300
+        }
+      },
+      "ac24f911-de57-4fec-a9f1-378a919737b1": {
+        "position": {
+          "x": 960,
+          "y": 220
+        }
+      },
+      "ce60952a-9d60-49b2-803d-b57dc842fb32": {
+        "position": {
+          "x": 1220,
+          "y": 120
+        }
+      },
+      "cc28c143-0f30-49f2-9d68-5dea6984a0aa": {
+        "position": {
+          "x": 1500,
+          "y": 300
+        }
+      },
+      "ff54b27e-bdc5-49f8-acc3-b7fa66445eaf": {
+        "position": {
+          "x": 440,
+          "y": 300
+        }
+      },
+      "e8b7c08b-1d53-4a75-a589-cb71a2d0360f": {
+        "position": {
+          "x": 700,
+          "y": 460
+        }
+      },
+      "3588e8b3-348a-46f1-b754-08f9ca6a5374": {
+        "position": {
+          "x": 700,
+          "y": 260
+        }
+      },
+      "1d243ec0-e0fc-4f0d-a663-1366185f71bd": {
+        "position": {
+          "x": 960,
+          "y": 520
+        }
+      },
+      "78be2657-656d-42e3-b388-1818d76f72d8": {
+        "position": {
+          "x": 1220,
+          "y": 460
+        }
+      },
+      "8f44a67d-8a7c-4e4e-9099-e8a120b6414e": {
+        "position": {
+          "x": 1220,
+          "y": 640
+        }
+      }
+    }
+  },
+  "Actions": [
+    {
+      "Identifier": "0486f9a0-7232-4de3-bddf-d9809cedf9a2",
+      "Type": "UpdateFlowLoggingBehavior",
+      "Parameters": {
+        "FlowLoggingBehavior": "Enabled"
+      },
+      "Transitions": {
+        "NextAction": "5a95b30c-1e1a-4233-8006-6603b8d1dd83"
+      }
+    },
+    {
+      "Identifier": "5a95b30c-1e1a-4233-8006-6603b8d1dd83",
+      "Type": "UpdateContactTextToSpeechVoice",
+      "Parameters": {
+        "TextToSpeechVoice": "AMY",
+        "TextToSpeechEngine": "connect:agentic"
+      },
+      "Transitions": {
+        "NextAction": "d58690d7-7a4e-4a59-af45-80520414ad10",
+        "Errors": [
+          {
+            "NextAction": "d58690d7-7a4e-4a59-af45-80520414ad10",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "d58690d7-7a4e-4a59-af45-80520414ad10",
+      "Type": "UpdateContactData",
+      "Parameters": {
+        "LanguageCode": "en-GB"
+      },
+      "Transitions": {
+        "NextAction": "0f2d9946-5fa6-4985-84fd-e0afd1dbe2db",
+        "Errors": [
+          {
+            "NextAction": "0f2d9946-5fa6-4985-84fd-e0afd1dbe2db",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "0f2d9946-5fa6-4985-84fd-e0afd1dbe2db",
+      "Type": "UpdateContactRecordingAndAnalyticsBehavior",
+      "Parameters": {
+        "VoiceBehavior": {
+          "VoiceRecordingBehavior": {
+            "RecordedParticipants": [
+              "Agent",
+              "Customer"
+            ],
+            "IVRRecordingBehavior": "Enabled"
+          },
+          "VoiceAnalyticsBehavior": {
+            "Enabled": "True",
+            "AnalyticsLanguage": "en-GB",
+            "AnalyticsModes": [
+              "RealTime",
+              "AutomatedInteraction"
+            ],
+            "ConversationalAnalyticsRedactionConfiguration": {
+              "Enabled": "False"
+            },
+            "SentimentConfiguration": {
+              "Enabled": "True"
+            },
+            "SummaryConfiguration": {
+              "SummaryModes": [
+                "PostContact",
+                "AutomatedInteraction"
+              ]
+            }
+          }
+        }
+      },
+      "Transitions": {
+        "NextAction": "2cadd49f-acd5-48cf-9622-8d3829583d7d",
+        "Errors": [
+          {
+            "NextAction": "2cadd49f-acd5-48cf-9622-8d3829583d7d",
+            "ErrorType": "NoMatchingError"
+          },
+          {
+            "NextAction": "2cadd49f-acd5-48cf-9622-8d3829583d7d",
+            "ErrorType": "ChannelMismatch"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "2cadd49f-acd5-48cf-9622-8d3829583d7d",
+      "Type": "GetCase",
+      "Parameters": {
+        "LinkContactToCase": "true",
+        "GetLastUpdatedCase": "false",
+        "CaseRequestFields": {
+          "case_id": "$.Attributes.caseId"
+        },
+        "CaseResponseFields": [
+          "{{Field.approvalStatus}}"
+        ]
+      },
+      "Transitions": {
+        "NextAction": "ff54b27e-bdc5-49f8-acc3-b7fa66445eaf",
+        "Errors": [
+          {
+            "NextAction": "ff54b27e-bdc5-49f8-acc3-b7fa66445eaf",
+            "ErrorType": "ContactNotLinked"
+          },
+          {
+            "NextAction": "ff54b27e-bdc5-49f8-acc3-b7fa66445eaf",
+            "ErrorType": "MultipleFound"
+          },
+          {
+            "NextAction": "ff54b27e-bdc5-49f8-acc3-b7fa66445eaf",
+            "ErrorType": "NoneFound"
+          },
+          {
+            "NextAction": "ff54b27e-bdc5-49f8-acc3-b7fa66445eaf",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "ff54b27e-bdc5-49f8-acc3-b7fa66445eaf",
+      "Type": "GetParticipantInput",
+      "Parameters": {
+        "StoreInput": "False",
+        "InputTimeLimitSeconds": "8",
+        "Text": "Hello, this is a call about your recent refund request. To hear the update, please press 1."
+      },
+      "Transitions": {
+        "NextAction": "e8b7c08b-1d53-4a75-a589-cb71a2d0360f",
+        "Conditions": [
+          {
+            "NextAction": "3588e8b3-348a-46f1-b754-08f9ca6a5374",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "e8b7c08b-1d53-4a75-a589-cb71a2d0360f",
+            "ErrorType": "InputTimeLimitExceeded"
+          },
+          {
+            "NextAction": "e8b7c08b-1d53-4a75-a589-cb71a2d0360f",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "e8b7c08b-1d53-4a75-a589-cb71a2d0360f",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "e8b7c08b-1d53-4a75-a589-cb71a2d0360f",
+      "Type": "GetParticipantInput",
+      "Parameters": {
+        "StoreInput": "False",
+        "InputTimeLimitSeconds": "8",
+        "Text": "Sorry, I didn't catch that. To hear the update about your refund request, please press 1 now."
+      },
+      "Transitions": {
+        "NextAction": "1d243ec0-e0fc-4f0d-a663-1366185f71bd",
+        "Conditions": [
+          {
+            "NextAction": "3588e8b3-348a-46f1-b754-08f9ca6a5374",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "1d243ec0-e0fc-4f0d-a663-1366185f71bd",
+            "ErrorType": "InputTimeLimitExceeded"
+          },
+          {
+            "NextAction": "1d243ec0-e0fc-4f0d-a663-1366185f71bd",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "1d243ec0-e0fc-4f0d-a663-1366185f71bd",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "3588e8b3-348a-46f1-b754-08f9ca6a5374",
+      "Type": "UpdateContactAttributes",
+      "Parameters": {
+        "Attributes": {
+          "callbackReached": "true"
+        },
+        "TargetContact": "Current"
+      },
+      "Transitions": {
+        "NextAction": "ac24f911-de57-4fec-a9f1-378a919737b1",
+        "Errors": [
+          {
+            "NextAction": "ac24f911-de57-4fec-a9f1-378a919737b1",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "1d243ec0-e0fc-4f0d-a663-1366185f71bd",
+      "Type": "Compare",
+      "Parameters": {
+        "ComparisonValue": "$.Attributes.finalAttempt"
+      },
+      "Transitions": {
+        "NextAction": "78be2657-656d-42e3-b388-1818d76f72d8",
+        "Conditions": [
+          {
+            "NextAction": "8f44a67d-8a7c-4e4e-9099-e8a120b6414e",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "true"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "78be2657-656d-42e3-b388-1818d76f72d8",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "78be2657-656d-42e3-b388-1818d76f72d8",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Sorry we missed you. We'll try you again shortly, or you can call us back on this number."
+      },
+      "Transitions": {
+        "NextAction": "cc28c143-0f30-49f2-9d68-5dea6984a0aa",
+        "Errors": [
+          {
+            "NextAction": "cc28c143-0f30-49f2-9d68-5dea6984a0aa",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "8f44a67d-8a7c-4e4e-9099-e8a120b6414e",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Sorry we missed you. We have an update on your refund request, please call us back on this number when you can."
+      },
+      "Transitions": {
+        "NextAction": "cc28c143-0f30-49f2-9d68-5dea6984a0aa",
+        "Errors": [
+          {
+            "NextAction": "cc28c143-0f30-49f2-9d68-5dea6984a0aa",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "ac24f911-de57-4fec-a9f1-378a919737b1",
+      "Type": "ConnectParticipantWithAgenticCX",
+      "Parameters": {
+        "AgentConfiguration": {
+          "WorkspaceId": "{{AcxdWorkspaceId}}",
+          "ContextVariables": {
+            "resumeMode": "callback",
+            "caseId": "$.Attributes.caseId",
+            "approvalStatus": "$.Attributes.approvalStatus",
+            "approvedAmount": "$.Attributes.approvedAmount",
+            "adjustment": "$.Attributes.adjustment",
+            "currentAmount": "$.Attributes.currentAmount",
+            "expectedAmount": "$.Attributes.expectedAmount",
+            "reason": "$.Attributes.reason",
+            "conversationSummary": "$.Attributes.conversationSummary"
+          },
+          "ApplicationId": "{{AcxdApplicationId}}",
+          "Alias": "{{AcxdAlias}}"
+        },
+        "SpeechRecognitionConfiguration": {
+          "SpeechRecognitionEngine": "AMAZON_AGENTIC_VOICE"
+        },
+        "AudioFillerConfiguration": {
+          "Enabled": true,
+          "AudioType": "TYPING_QUIET_QWERTY",
+          "StartDelayInMilliseconds": 2500,
+          "MinimumPlayDurationInMilliseconds": 3000,
+          "ResponseDeliveryDelayInMilliseconds": 500
+        }
+      },
+      "Transitions": {
+        "NextAction": "cc28c143-0f30-49f2-9d68-5dea6984a0aa",
+        "Errors": [
+          {
+            "NextAction": "ce60952a-9d60-49b2-803d-b57dc842fb32",
+            "ErrorType": "NoMatchingError"
+          },
+          {
+            "NextAction": "cc28c143-0f30-49f2-9d68-5dea6984a0aa",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "cc28c143-0f30-49f2-9d68-5dea6984a0aa",
+            "ErrorType": "InputTimeLimitExceeded"
+          }
+        ],
+        "Conditions": [
+          {
+            "NextAction": "cc28c143-0f30-49f2-9d68-5dea6984a0aa",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "Escalation"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "ce60952a-9d60-49b2-803d-b57dc842fb32",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Sorry, we're having trouble right now. We'll be in touch about your refund request shortly. Goodbye."
+      },
+      "Transitions": {
+        "NextAction": "cc28c143-0f30-49f2-9d68-5dea6984a0aa",
+        "Errors": [
+          {
+            "NextAction": "cc28c143-0f30-49f2-9d68-5dea6984a0aa",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "cc28c143-0f30-49f2-9d68-5dea6984a0aa",
+      "Type": "DisconnectParticipant",
+      "Parameters": {},
+      "Transitions": {}
+    }
+  ]
+}

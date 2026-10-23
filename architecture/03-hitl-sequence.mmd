@@ -1,0 +1,77 @@
+---
+config:
+  sequence:
+    useMaxWidth: false
+---
+sequenceDiagram
+  autonumber
+  actor C as Customer
+  participant IN as Inbound flow<br/>HITL-Refund-Inbound
+  participant AI as AI agent<br/>HITLmain
+  participant CS as Connect Cases
+  participant TK as Approval task<br/>HITL-Approval-Task
+  actor AP as Approver
+  participant EB as EventBridge
+  participant LD as Lambda<br/>CaseDecision
+  participant LR as Lambda<br/>Reconciler
+  participant DB as DynamoDB<br/>ledger
+  participant OUT as Callback<br/>HITL-Refund-Outcome
+
+  C->>IN: Calls the demo number
+  IN->>AI: AI agent block 1 with callerPhone
+  AI->>C: Gathers expected amount and reason, confirms
+  Note over AI: Fixed demo values, summary,<br/>threshold split
+  alt Small credit, not reached with the demo £400
+    AI->>C: Says the credit is applied
+  else Needs human approval
+    AI->>C: An approver needs to look at it
+    AI-->>IN: Escalation with context variables
+    IN->>CS: CreateCase, pending and holding, link call
+    IN->>TK: CreateTask with caseId
+    TK->>CS: GetCase, link task to case
+    TK->>AP: Queue HITL-Billing-Approvals, routed to hitl.approver when Available
+    alt Approver available
+      loop Until decision or 120 s
+        IN->>C: Approver is reviewing, hold music
+      end
+    else No approver available
+      IN->>CS: UpdateCase holdOutcome timeout
+      IN->>C: We will call you back, disconnect
+    end
+    AP->>CS: Sets Approval decision and credit, Save
+    CS->>EB: Case event stream, CASE.UPDATED
+    alt Caller still holding within 120 s
+      CS-->>IN: Wait block Decision event
+      IN->>CS: GetCase, then holdOutcome resumed
+      IN->>AI: AI agent block 2, resumeMode live
+      AI->>C: Approved, partial or rejected outcome
+    else Timed out or caller hung up
+      Note over IN,CS: On timeout the flow sets holdOutcome timeout and promises a callback
+    end
+    EB->>LD: Rule connect-hitl-demo-callback-case-decision
+    LD->>CS: Check case and the original contact
+    alt Delivered live or caller still connected
+      Note over LD: Skip
+    else Caller has left
+      LD->>DB: Claim the case
+      LD->>OUT: StartOutboundVoiceContact, attempt 1
+      LD->>DB: Mark CALLED
+      loop Until reached, 3 attempts, or 24 h
+        OUT->>C: Press 1 to hear the update, asked twice
+        alt Customer presses 1
+          OUT->>AI: AI agent block 3, resumeMode callback
+          AI->>C: Approved, partial or rejected outcome
+        else No answer or no input
+          OUT->>C: Sorry we missed you
+        end
+        LR->>DB: Every 5 min, scan placed callbacks
+        LR->>OUT: DescribeContact, GetContactAttributes
+        alt callbackReached is true
+          LR->>DB: Mark REACHED
+        else Not reached, 10 min passed, case unchanged
+          LR->>OUT: StartOutboundVoiceContact, next attempt
+        end
+      end
+    end
+  end
+  Note over CS,LR: Reconciler also sweeps decided cases from the last 60 min, in case an event was missed

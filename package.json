@@ -1,0 +1,38 @@
+{
+  "name": "hitl-connect-cdk",
+  "version": "0.1.0",
+  "description": "Human-in-the-loop refund approval demo on Amazon Connect (CDK, TypeScript)",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "synth": "cdk synth --strict",
+    "diff": "cdk diff",
+    "deploy": "cdk deploy",
+    "destroy": "cdk destroy",
+    "cdk": "cdk"
+  },
+  "dependencies": {
+    "@aws-sdk/client-connect": "3.1152.0",
+    "@aws-sdk/client-connectcases": "3.1152.0",
+    "@aws-sdk/client-dynamodb": "3.1152.0",
+    "@aws-sdk/client-secrets-manager": "3.1152.0",
+    "@aws-sdk/lib-dynamodb": "3.1152.0",
+    "amazon-connect-acxd-sdk": "0.2.0",
+    "aws-cdk-lib": "2.273.0",
+    "cdk-nag": "3.0.2",
+    "constructs": "10.8.1"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "8.10.164",
+    "@types/node": "26.6.5",
+    "aws-cdk": "2.1145.0",
+    "esbuild": "0.28.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  }
+}

@@ -1,0 +1,964 @@
+{
+  "flowId": "HITLmain",
+  "description": "Disputed bill: gather the dispute, pre-filter small credits, escalate the rest for human approval, resume with the decision.",
+  "untrained": true,
+  "mainLanguageCode": "en-GB",
+  "languageCodes": [
+    "en-GB"
+  ],
+  "slotTypes": [],
+  "metadata": {
+    "tags": []
+  },
+  "nodes": {
+    "0876a7e1-7210-4088-b4e9-77932f3f1cfc": {
+      "canvasMetadata": {
+        "height": 229,
+        "isMinimized": false,
+        "width": 240,
+        "x": -1044.980073925534,
+        "y": -584.2840208142368
+      },
+      "childNodes": [
+        {
+          "conditions": [
+            {
+              "left": {
+                "name": "approvalStatus",
+                "type": "context"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": "approved"
+              }
+            }
+          ],
+          "name": "",
+          "nodeId": "44611699-aadb-4b8b-bfdf-4dbf466cced9"
+        },
+        {
+          "conditions": [
+            {
+              "left": {
+                "name": "approvalStatus",
+                "type": "context"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": "partial"
+              }
+            }
+          ],
+          "name": "",
+          "nodeId": "198c78f6-1686-481a-bfe4-45bf46813a9a"
+        },
+        {
+          "conditions": [
+            {
+              "left": {
+                "name": "approvalStatus",
+                "type": "context"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": "rejected"
+              }
+            }
+          ],
+          "name": "",
+          "nodeId": "9e8787fa-88f7-4463-ab01-df1c26afebda"
+        },
+        {
+          "conditions": [],
+          "name": "",
+          "nodeId": "ec6804c1-4a8e-42aa-b6fc-921b2af8df4b"
+        }
+      ],
+      "messages": [],
+      "metadata": {
+        "async": false,
+        "name": "",
+        "split": {
+          "modelType": "amazon-nova-2-lite"
+        },
+        "stateModifications": []
+      },
+      "modalities": {},
+      "nodeId": "0876a7e1-7210-4088-b4e9-77932f3f1cfc",
+      "type": "split"
+    },
+    "0a9c75ca-bd16-43f4-b5a0-2bb61c396330": {
+      "canvasMetadata": {
+        "height": 111,
+        "isMinimized": false,
+        "width": 240,
+        "x": -1197.9408633360536,
+        "y": 171.99669713328097
+      },
+      "childNodes": [
+        {
+          "conditions": [],
+          "name": "",
+          "nodeId": "33f58d8f-e611-4578-8921-a1647bbb522e"
+        }
+      ],
+      "messages": [],
+      "metadata": {
+        "async": false,
+        "define": {
+          "name": "reason",
+          "value": {
+            "type": "constant",
+            "value": "unknown"
+          }
+        },
+        "name": "",
+        "stateModifications": []
+      },
+      "modalities": {},
+      "nodeId": "0a9c75ca-bd16-43f4-b5a0-2bb61c396330",
+      "type": "define"
+    },
+    "0bc5ab4f-7441-4111-b34e-5acd8f78d870": {
+      "canvasMetadata": {
+        "height": 111,
+        "isMinimized": false,
+        "width": 240,
+        "x": -1197.9408633360536,
+        "y": -50.003302866719025
+      },
+      "childNodes": [
+        {
+          "conditions": [],
+          "name": "",
+          "nodeId": "533e02cc-9d34-43b4-aa03-a568d455a311"
+        }
+      ],
+      "messages": [],
+      "metadata": {
+        "async": false,
+        "define": {
+          "name": "customerName",
+          "value": {
+            "type": "constant",
+            "value": "Alex Morgan"
+          }
+        },
+        "name": "",
+        "stateModifications": []
+      },
+      "modalities": {},
+      "nodeId": "0bc5ab4f-7441-4111-b34e-5acd8f78d870",
+      "type": "define"
+    },
+    "1176027d-3c66-45f1-8331-090cbc7d5781": {
+      "canvasMetadata": {
+        "height": 111,
+        "isMinimized": false,
+        "width": 240,
+        "x": -1197.9408633360536,
+        "y": -161.00330286671903
+      },
+      "childNodes": [
+        {
+          "conditions": [],
+          "name": "",
+          "nodeId": "0bc5ab4f-7441-4111-b34e-5acd8f78d870"
+        }
+      ],
+      "messages": [],
+      "metadata": {
+        "async": false,
+        "define": {
+          "name": "currentAmount",
+          "value": {
+            "type": "constant",
+            "value": "500"
+          }
+        },
+        "name": "",
+        "stateModifications": []
+      },
+      "modalities": {},
+      "nodeId": "1176027d-3c66-45f1-8331-090cbc7d5781",
+      "type": "define"
+    },
+    "12e722cb-a28f-4afc-bc67-12f1ff90973e": {
+      "canvasMetadata": {
+        "height": 145,
+        "isMinimized": false,
+        "width": 240,
+        "x": 1059.5860975639637,
+        "y": -110.38864383386966
+      },
+      "childNodes": [
+        {
+          "conditions": [],
+          "name": "",
+          "nodeId": "3f17efbc-029e-4c0a-a73d-ea2cfbf076af"
+        }
+      ],
+      "messages": [
+        {
+          "body": "I've applied £{adjustment:NLX.Local} to your account",
+          "messageId": "23502edd-2807-4ad8-b369-6078ccc2f11f",
+          "metadata": {},
+          "skipTranslation": false,
+          "type": "text"
+        }
+      ],
+      "metadata": {
+        "async": false,
+        "name": "",
+        "stateModifications": []
+      },
+      "modalities": {},
+      "nodeId": "12e722cb-a28f-4afc-bc67-12f1ff90973e",
+      "type": "basic"
+    },
+    "198c78f6-1686-481a-bfe4-45bf46813a9a": {
+      "canvasMetadata": {
+        "height": 181,
+        "isMinimized": false,
+        "width": 240,
+        "x": -678.9185036158894,
+        "y": -804.0095523103478
+      },
+      "childNodes": [
+        {
+          "conditions": [],
+          "name": "",
+          "nodeId": "3f17efbc-029e-4c0a-a73d-ea2cfbf076af"
+        }
+      ],
+      "messages": [
+        {
+          "body": "the approver agreed a partial credit. £{approvedAmount:NLX.Context} of the £{adjustment:NLX.Context} has been applied",
+          "messageId": "f7df144d-f571-4ae0-a350-d26d92587d42",
+          "metadata": {},
+          "skipTranslation": false,
+          "type": "text"
+        }
+      ],
+      "metadata": {
+        "async": false,
+        "name": "",
+        "stateModifications": []
+      },
+      "modalities": {},
+      "nodeId": "198c78f6-1686-481a-bfe4-45bf46813a9a",
+      "type": "basic"
+    },
+    "28f688a3-13a3-450e-aec8-cd1b7c7a2fd1": {
+      "canvasMetadata": {
+        "height": 230,
+        "isMinimized": false,
+        "width": 240,
+        "x": 735.0838642832434,
+        "y": -115.06264833539726
+      },
+      "childNodes": [
+        {
+          "conditions": [
+            {
+              "left": {
+                "name": "adjustment",
+                "type": "local"
+              },
+              "operator": "lt",
+              "right": {
+                "type": "constant",
+                "value": "20"
+              }
+            }
+          ],
+          "name": "",
+          "nodeId": "12e722cb-a28f-4afc-bc67-12f1ff90973e"
+        },
+        {
+          "conditions": [
+            {
+              "left": {
+                "name": "adjustment",
+                "type": "local"
+              },
+              "operator": "lte",
+              "right": {
+                "type": "constant",
+                "value": "50"
+              }
+            },
+            {
+              "left": {
+                "name": "currentAmount",
+                "type": "local"
+              },
+              "operator": "gt",
+              "right": {
+                "type": "constant",
+                "value": "500"
+              }
+            }
+          ],
+          "name": "",
+          "nodeId": "12e722cb-a28f-4afc-bc67-12f1ff90973e"
+        },
+        {
+          "conditions": [],
+          "name": "",
+          "nodeId": "a60cb258-888a-46a2-9597-d9b6810b7284"
+        }
+      ],
+      "messages": [],
+      "metadata": {
+        "async": false,
+        "name": "",
+        "split": {
+          "modelType": "amazon-nova-2-lite"
+        },
+        "stateModifications": []
+      },
+      "modalities": {},
+      "nodeId": "28f688a3-13a3-450e-aec8-cd1b7c7a2fd1",
+      "type": "split"
+    },
+    "33f58d8f-e611-4578-8921-a1647bbb522e": {
+      "canvasMetadata": {
+        "height": 217,
+        "isMinimized": false,
+        "width": 240,
+        "x": -791.4612736463589,
+        "y": -108.52992121906732
+      },
+      "childNodes": [
+        {
+          "conditions": [
+            {
+              "left": {
+                "name": "System.gjConditionIndex",
+                "type": "system"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": 0
+              }
+            }
+          ],
+          "name": "",
+          "nodeId": "cfd1229f-cf68-49ad-a2be-bcaa7322f78c"
+        },
+        {
+          "conditions": [
+            {
+              "left": {
+                "type": "node_status"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": "timeout"
+              }
+            }
+          ],
+          "name": "",
+          "nodeId": "ed7b6535-6cf1-42b3-8fd7-78dff487d392"
+        },
+        {
+          "conditions": [
+            {
+              "left": {
+                "type": "node_status"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": "failure"
+              }
+            }
+          ],
+          "name": "",
+          "nodeId": "ed7b6535-6cf1-42b3-8fd7-78dff487d392"
+        }
+      ],
+      "messages": [],
+      "metadata": {
+        "async": false,
+        "generativeJourney": {
+          "enableZeroTurnMode": false,
+          "exitConditions": [
+            {
+              "name": "DisputeCaptured",
+              "prompt": "the customer has told you the amount they expected to pay and the reason they think the bill is wrong, and has confirmed both are correct"
+            }
+          ],
+          "maxSteps": 10,
+          "maxTokens": 8192,
+          "modelType": "anthropic.claude-haiku-4-5",
+          "prompt": "you are a friendly billing assistant. the customer is {customerName:NLX.Local}, account {accountId:NLX.Local}, current bill £{currentAmount:NLX.Local}. find out what they expected to pay and why they think the bill is wrong. confirm the details back to them. never promise a refund or say what the outcome will be.\n\nonce the customer confirms, set {expectedAmount:NLX.Context} to the amount they expected (number only, no £) and {reason:NLX.Context} to a short reason.",
+          "promptVersion": "latest",
+          "temperature": 0.7,
+          "tools": []
+        },
+        "name": "",
+        "stateModifications": []
+      },
+      "modalities": {},
+      "nodeId": "33f58d8f-e611-4578-8921-a1647bbb522e",
+      "type": "generative_journey"
+    },
+    "3f17efbc-029e-4c0a-a73d-ea2cfbf076af": {
+      "canvasMetadata": {
+        "height": 84,
+        "isMinimized": false,
+        "width": 240,
+        "x": -223.23021819279677,
+        "y": -634.2735777270909
+      },
+      "childNodes": [],
+      "messages": [],
+      "metadata": {
+        "async": false,
+        "name": "",
+        "stateModifications": []
+      },
+      "modalities": {},
+      "nodeId": "3f17efbc-029e-4c0a-a73d-ea2cfbf076af",
+      "type": "terminate"
+    },
+    "44611699-aadb-4b8b-bfdf-4dbf466cced9": {
+      "canvasMetadata": {
+        "height": 181,
+        "isMinimized": false,
+        "width": 240,
+        "x": -683.245472532079,
+        "y": -1027.8896235784382
+      },
+      "childNodes": [
+        {
+          "conditions": [],
+          "name": "",
+          "nodeId": "3f17efbc-029e-4c0a-a73d-ea2cfbf076af"
+        }
+      ],
+      "messages": [
+        {
+          "body": "good news, the approver agreed your credit. I've applied £{approvedAmount:NLX.Context} to your account",
+          "messageId": "e5010fb6-4da5-4af5-a14e-ad14a56edfe7",
+          "metadata": {},
+          "skipTranslation": false,
+          "type": "text"
+        }
+      ],
+      "metadata": {
+        "async": false,
+        "name": "",
+        "stateModifications": []
+      },
+      "modalities": {},
+      "nodeId": "44611699-aadb-4b8b-bfdf-4dbf466cced9",
+      "type": "basic"
+    },
+    "533e02cc-9d34-43b4-aa03-a568d455a311": {
+      "canvasMetadata": {
+        "height": 111,
+        "isMinimized": false,
+        "width": 240,
+        "x": -1197.9408633360536,
+        "y": 60.996697133280975
+      },
+      "childNodes": [
+        {
+          "conditions": [],
+          "name": "",
+          "nodeId": "0a9c75ca-bd16-43f4-b5a0-2bb61c396330"
+        }
+      ],
+      "messages": [],
+      "metadata": {
+        "async": false,
+        "define": {
+          "name": "expectedAmount",
+          "value": {
+            "type": "constant",
+            "value": 0
+          }
+        },
+        "name": "",
+        "stateModifications": []
+      },
+      "modalities": {},
+      "nodeId": "533e02cc-9d34-43b4-aa03-a568d455a311",
+      "type": "define"
+    },
+    "849bf812-105b-4901-b2f2-d7eb42cc9f6b": {
+      "canvasMetadata": {
+        "height": 111,
+        "isMinimized": false,
+        "width": 240,
+        "x": 89.33827063362838,
+        "y": -71.71162445290358
+      },
+      "childNodes": [
+        {
+          "conditions": [],
+          "name": "",
+          "nodeId": "e7f9411f-737e-4c6d-b9ac-72e64ab6116a"
+        }
+      ],
+      "messages": [],
+      "metadata": {
+        "async": false,
+        "define": {
+          "name": "adjustment",
+          "value": {
+            "type": "constant",
+            "value": 400
+          }
+        },
+        "name": "",
+        "stateModifications": []
+      },
+      "modalities": {},
+      "nodeId": "849bf812-105b-4901-b2f2-d7eb42cc9f6b",
+      "type": "define"
+    },
+    "93a4732e-c1d0-4f27-879d-871e864187b9": {
+      "canvasMetadata": {
+        "height": 111,
+        "isMinimized": false,
+        "width": 240,
+        "x": -207.74936910821066,
+        "y": -73.66259052568418
+      },
+      "childNodes": [
+        {
+          "conditions": [],
+          "name": "",
+          "nodeId": "849bf812-105b-4901-b2f2-d7eb42cc9f6b"
+        }
+      ],
+      "messages": [],
+      "metadata": {
+        "async": false,
+        "define": {
+          "name": "reason",
+          "value": {
+            "type": "constant",
+            "value": "estimated meter reading"
+          }
+        },
+        "name": "",
+        "stateModifications": []
+      },
+      "modalities": {},
+      "nodeId": "93a4732e-c1d0-4f27-879d-871e864187b9",
+      "type": "define"
+    },
+    "9e8787fa-88f7-4463-ab01-df1c26afebda": {
+      "canvasMetadata": {
+        "height": 181,
+        "isMinimized": false,
+        "width": 240,
+        "x": -680.0002458449368,
+        "y": -601.3747077293996
+      },
+      "childNodes": [
+        {
+          "conditions": [],
+          "name": "",
+          "nodeId": "3f17efbc-029e-4c0a-a73d-ea2cfbf076af"
+        }
+      ],
+      "messages": [
+        {
+          "body": "I'm sorry, the approver couldn't agree the £{adjustment:NLX.Context} credit this time. your case {caseId:NLX.Context} is logged if you'd like to follow up",
+          "messageId": "dfffbf94-e45f-4e84-a964-ce12dfd406cd",
+          "metadata": {},
+          "skipTranslation": false,
+          "type": "text"
+        }
+      ],
+      "metadata": {
+        "async": false,
+        "name": "",
+        "stateModifications": []
+      },
+      "modalities": {},
+      "nodeId": "9e8787fa-88f7-4463-ab01-df1c26afebda",
+      "type": "basic"
+    },
+    "a1e99547-24e0-4613-bcef-1857e005068c": {
+      "canvasMetadata": {
+        "height": 111,
+        "isMinimized": false,
+        "width": 240,
+        "x": -1197.9408633360536,
+        "y": -272.003302866719
+      },
+      "childNodes": [
+        {
+          "conditions": [],
+          "name": "",
+          "nodeId": "1176027d-3c66-45f1-8331-090cbc7d5781"
+        }
+      ],
+      "messages": [],
+      "metadata": {
+        "async": false,
+        "define": {
+          "name": "accountId",
+          "value": {
+            "type": "constant",
+            "value": "ACC-10422"
+          }
+        },
+        "name": "",
+        "stateModifications": []
+      },
+      "modalities": {},
+      "nodeId": "a1e99547-24e0-4613-bcef-1857e005068c",
+      "type": "define"
+    },
+    "a60cb258-888a-46a2-9597-d9b6810b7284": {
+      "canvasMetadata": {
+        "height": 327,
+        "isMinimized": false,
+        "width": 240,
+        "x": 1146.9659692106047,
+        "y": 104.89712858598705
+      },
+      "childNodes": [
+        {
+          "conditions": [
+            {
+              "left": {
+                "type": "node_status"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": "continuation"
+              }
+            }
+          ],
+          "name": ""
+        }
+      ],
+      "messages": [
+        {
+          "body": "a credit of £{adjustment:NLX.Local} needs an approver to look at it. I'll ask them now, it usually takes a minute or two",
+          "messageId": "10a543f3-8f3c-44d5-b2aa-6a4e111f1927",
+          "metadata": {},
+          "skipTranslation": false,
+          "type": "text"
+        }
+      ],
+      "metadata": {
+        "async": false,
+        "name": "",
+        "stateModifications": [
+          {
+            "modification": "set",
+            "name": "accountId",
+            "type": "context",
+            "value": {
+              "type": "constant",
+              "value": "{accountId:NLX.Local}"
+            }
+          },
+          {
+            "modification": "set",
+            "name": "currentAmount",
+            "type": "context",
+            "value": {
+              "type": "constant",
+              "value": "{currentAmount:NLX.Local}"
+            }
+          },
+          {
+            "modification": "set",
+            "name": "expectedAmount",
+            "type": "context",
+            "value": {
+              "type": "constant",
+              "value": "{expectedAmount:NLX.Local}"
+            }
+          },
+          {
+            "modification": "set",
+            "name": "adjustment",
+            "type": "context",
+            "value": {
+              "type": "constant",
+              "value": "{adjustment:NLX.Local}"
+            }
+          },
+          {
+            "modification": "set",
+            "name": "reason",
+            "type": "context",
+            "value": {
+              "type": "constant",
+              "value": "{reason:NLX.Local}"
+            }
+          },
+          {
+            "modification": "set",
+            "name": "conversationSummary",
+            "type": "context",
+            "value": {
+              "type": "constant",
+              "value": "{conversationSummary:NLX.Local}"
+            }
+          }
+        ]
+      },
+      "modalities": {},
+      "nodeId": "a60cb258-888a-46a2-9597-d9b6810b7284",
+      "type": "escalate"
+    },
+    "cfd1229f-cf68-49ad-a2be-bcaa7322f78c": {
+      "canvasMetadata": {
+        "height": 111,
+        "isMinimized": false,
+        "width": 240,
+        "x": -502.72137942339583,
+        "y": -100.22257026804724
+      },
+      "childNodes": [
+        {
+          "conditions": [],
+          "name": "",
+          "nodeId": "93a4732e-c1d0-4f27-879d-871e864187b9"
+        }
+      ],
+      "messages": [],
+      "metadata": {
+        "async": false,
+        "define": {
+          "name": "expectedAmount",
+          "value": {
+            "type": "constant",
+            "value": 100
+          }
+        },
+        "name": "",
+        "stateModifications": []
+      },
+      "modalities": {},
+      "nodeId": "cfd1229f-cf68-49ad-a2be-bcaa7322f78c",
+      "type": "define"
+    },
+    "dbeadd6f-7307-41ac-bc7b-6b715c4c3871": {
+      "canvasMetadata": {
+        "height": 198,
+        "isMinimized": false,
+        "width": 240,
+        "x": -1658.6666666666665,
+        "y": -508
+      },
+      "childNodes": [
+        {
+          "conditions": [],
+          "name": "",
+          "nodeId": "f184b806-fa00-40e8-8b7e-45ad3ed6c5bb"
+        }
+      ],
+      "messages": [],
+      "metadata": {
+        "async": false,
+        "name": "",
+        "stateModifications": []
+      },
+      "modalities": {},
+      "nodeId": "dbeadd6f-7307-41ac-bc7b-6b715c4c3871",
+      "type": "start"
+    },
+    "e7f9411f-737e-4c6d-b9ac-72e64ab6116a": {
+      "canvasMetadata": {
+        "height": 151,
+        "isMinimized": false,
+        "width": 240,
+        "x": 398.76044519204197,
+        "y": -78.69848778014463
+      },
+      "childNodes": [
+        {
+          "conditions": [
+            {
+              "left": {
+                "type": "node_status"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": "success"
+              }
+            }
+          ],
+          "name": "",
+          "nodeId": "28f688a3-13a3-450e-aec8-cd1b7c7a2fd1"
+        },
+        {
+          "conditions": [
+            {
+              "left": {
+                "type": "node_status"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": "timeout"
+              }
+            }
+          ],
+          "name": "",
+          "nodeId": "28f688a3-13a3-450e-aec8-cd1b7c7a2fd1"
+        },
+        {
+          "conditions": [
+            {
+              "left": {
+                "type": "node_status"
+              },
+              "operator": "eq",
+              "right": {
+                "type": "constant",
+                "value": "failure"
+              }
+            }
+          ],
+          "name": "",
+          "nodeId": "28f688a3-13a3-450e-aec8-cd1b7c7a2fd1"
+        }
+      ],
+      "messages": [],
+      "metadata": {
+        "async": false,
+        "generativeText": {
+          "maxTokens": 4000,
+          "modelType": "anthropic.claude-haiku-4-5",
+          "name": "conversationSummary",
+          "prompt": "summarise this call in under 400 characters: account {accountId:NLX.Local}, current bill £{currentAmount:NLX.Local}, expected £{expectedAmount:NLX.Local}, reason {reason}, and what they want. no card numbers.",
+          "temperature": 0.2
+        },
+        "name": "",
+        "stateModifications": []
+      },
+      "modalities": {},
+      "nodeId": "e7f9411f-737e-4c6d-b9ac-72e64ab6116a",
+      "type": "generative_text"
+    },
+    "ec6804c1-4a8e-42aa-b6fc-921b2af8df4b": {
+      "canvasMetadata": {
+        "height": 145,
+        "isMinimized": false,
+        "width": 240,
+        "x": -681.0819880739842,
+        "y": -399.8216053774987
+      },
+      "childNodes": [
+        {
+          "conditions": [],
+          "name": "",
+          "nodeId": "3f17efbc-029e-4c0a-a73d-ea2cfbf076af"
+        }
+      ],
+      "messages": [
+        {
+          "body": "I don't have a decision yet, we'll be in touch",
+          "messageId": "75db4e07-1498-4007-9cd6-bfc5e61460ea",
+          "metadata": {},
+          "skipTranslation": false,
+          "type": "text"
+        }
+      ],
+      "metadata": {
+        "async": false,
+        "name": "",
+        "stateModifications": []
+      },
+      "modalities": {},
+      "nodeId": "ec6804c1-4a8e-42aa-b6fc-921b2af8df4b",
+      "type": "basic"
+    },
+    "ed7b6535-6cf1-42b3-8fd7-78dff487d392": {
+      "canvasMetadata": {
+        "height": 163,
+        "isMinimized": false,
+        "width": 240,
+        "x": -94.25565270009355,
+        "y": 265.28085399264023
+      },
+      "childNodes": [
+        {
+          "conditions": [],
+          "name": "",
+          "nodeId": "3f17efbc-029e-4c0a-a73d-ea2cfbf076af"
+        }
+      ],
+      "messages": [
+        {
+          "body": "sorry, I'm having trouble with that one. please call back and we'll sort it",
+          "messageId": "8f7a00c6-a1f1-40f3-9c1f-e1dc8cdb0889",
+          "metadata": {},
+          "skipTranslation": false,
+          "type": "text"
+        }
+      ],
+      "metadata": {
+        "async": false,
+        "name": "",
+        "stateModifications": []
+      },
+      "modalities": {},
+      "nodeId": "ed7b6535-6cf1-42b3-8fd7-78dff487d392",
+      "type": "basic"
+    },
+    "f184b806-fa00-40e8-8b7e-45ad3ed6c5bb": {
+      "canvasMetadata": {
+        "height": 127,
+        "isMinimized": false,
+        "width": 240,
+        "x": -1361.7362605251553,
+        "y": -492.7480803827438
+      },
+      "childNodes": [
+        {
+          "conditions": [
+            {
+              "left": {
+                "name": "approvalStatus",
+                "type": "context"
+              },
+              "operator": "exists"
+            }
+          ],
+          "name": "",
+          "nodeId": "0876a7e1-7210-4088-b4e9-77932f3f1cfc"
+        },
+        {
+          "conditions": [],
+          "name": "",
+          "nodeId": "a1e99547-24e0-4613-bcef-1857e005068c"
+        }
+      ],
+      "messages": [],
+      "metadata": {
+        "async": false,
+        "name": "",
+        "split": {
+          "modelType": "amazon-nova-2-lite"
+        },
+        "stateModifications": []
+      },
+      "modalities": {},
+      "nodeId": "f184b806-fa00-40e8-8b7e-45ad3ed6c5bb",
+      "type": "split"
+    }
+  }
+}

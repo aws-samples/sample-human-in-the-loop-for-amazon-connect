@@ -1,0 +1,129 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "dc2532c1-b4e8-414e-9608-2e1b01e0f8f1",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 76,
+      "y": 45.6
+    },
+    "ActionMetadata": {
+      "29a826e2-7e26-4ddb-9432-e52e744b2a6d": {
+        "position": {
+          "x": 680.8,
+          "y": 40.8
+        }
+      },
+      "74789f2e-418f-49fa-98cd-f97f5345a963": {
+        "position": {
+          "x": 935.2,
+          "y": 60
+        }
+      },
+      "bfa8c17a-f9ef-4ed0-b8f7-f8c908b61963": {
+        "position": {
+          "x": 450.4,
+          "y": 47.2
+        },
+        "parameters": {
+          "QueueId": {
+            "displayName": "HITL-Billing-Approvals"
+          }
+        },
+        "queue": {
+          "text": "HITL-Billing-Approvals"
+        }
+      },
+      "dc2532c1-b4e8-414e-9608-2e1b01e0f8f1": {
+        "position": {
+          "x": 202.4,
+          "y": 12
+        },
+        "parameters": {
+          "CaseRequestFields": {
+            "case_id": {
+              "useDynamic": true
+            }
+          }
+        },
+        "action": "getCaseAction",
+        "requestFieldsOptions": {},
+        "responseFieldsOptions": {}
+      }
+    },
+    "Annotations": []
+  },
+  "Actions": [
+    {
+      "Parameters": {},
+      "Identifier": "29a826e2-7e26-4ddb-9432-e52e744b2a6d",
+      "Type": "TransferContactToQueue",
+      "Transitions": {
+        "NextAction": "74789f2e-418f-49fa-98cd-f97f5345a963",
+        "Errors": [
+          {
+            "NextAction": "74789f2e-418f-49fa-98cd-f97f5345a963",
+            "ErrorType": "QueueAtCapacity"
+          },
+          {
+            "NextAction": "74789f2e-418f-49fa-98cd-f97f5345a963",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "74789f2e-418f-49fa-98cd-f97f5345a963",
+      "Type": "DisconnectParticipant",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {
+        "QueueId": "{{ApprovalsQueueArn}}"
+      },
+      "Identifier": "bfa8c17a-f9ef-4ed0-b8f7-f8c908b61963",
+      "Type": "UpdateContactTargetQueue",
+      "Transitions": {
+        "NextAction": "29a826e2-7e26-4ddb-9432-e52e744b2a6d",
+        "Errors": [
+          {
+            "NextAction": "74789f2e-418f-49fa-98cd-f97f5345a963",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "LinkContactToCase": "true",
+        "GetLastUpdatedCase": "false",
+        "CaseRequestFields": {
+          "case_id": "$.Attributes.caseId"
+        }
+      },
+      "Identifier": "dc2532c1-b4e8-414e-9608-2e1b01e0f8f1",
+      "Type": "GetCase",
+      "Transitions": {
+        "NextAction": "bfa8c17a-f9ef-4ed0-b8f7-f8c908b61963",
+        "Errors": [
+          {
+            "NextAction": "bfa8c17a-f9ef-4ed0-b8f7-f8c908b61963",
+            "ErrorType": "ContactNotLinked"
+          },
+          {
+            "NextAction": "bfa8c17a-f9ef-4ed0-b8f7-f8c908b61963",
+            "ErrorType": "MultipleFound"
+          },
+          {
+            "NextAction": "bfa8c17a-f9ef-4ed0-b8f7-f8c908b61963",
+            "ErrorType": "NoneFound"
+          },
+          {
+            "NextAction": "bfa8c17a-f9ef-4ed0-b8f7-f8c908b61963",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    }
+  ]
+}

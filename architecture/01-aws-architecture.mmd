@@ -1,0 +1,120 @@
+---
+config:
+  flowchart:
+    useMaxWidth: false
+    nodeSpacing: 35
+    rankSpacing: 70
+---
+flowchart TB
+  Caller(["Customer<br/>calls in"])
+  Caller2(["Customer<br/>gets callback"])
+  Approver(["Approver<br/>agent workspace"])
+  App["Agentic CX Designer<br/>hitl-app, flow HITLmain"]
+  EB["EventBridge<br/>default bus"]
+
+  subgraph S2["Stack ConnectHitlDemoAgent (step 3)"]
+    subgraph S2F["Number and contact flows"]
+      Phone["Phone number<br/>GB DID"]
+      FIn["Flow<br/>HITL-Refund-Inbound"]
+      FTask["Flow<br/>HITL-Approval-Task"]
+    end
+    subgraph S2C["Callback"]
+    Rule["EventBridge rule<br/>case decision"]
+    LDec["Lambda<br/>CaseDecision"]
+    Sched["EventBridge schedule<br/>every 5 min"]
+    LRec["Lambda<br/>Reconciler"]
+    DDB["DynamoDB<br/>callback ledger"]
+    FOut["Flow<br/>HITL-Refund-Outcome"]
+    DLQ["SQS<br/>dead-letter queue"]
+    KMS2["KMS key<br/>dead-letter queue"]
+    CW["CloudWatch alarm<br/>and log groups"]
+    end
+    subgraph S2D["Deploy-time only: custom resources"]
+      Acxd["Lambda AcxdDeploy<br/>Custom::<br/>AcxdAppDeployment"]
+      LkF["Lambda FlowsLookup<br/>Custom::ConnectLookup"]
+      PNF["Lambda FlowAssociation<br/>Custom::<br/>PhoneNumberContactFlow"]
+      IAM2["IAM role per Lambda"]
+    end
+  end
+
+  subgraph S1["Stack ConnectHitlDemo (step 1)"]
+    subgraph S1R["Users and approval routing"]
+      Queue["Queue<br/>HITL-Billing-Approvals<br/>Routing profile<br/>HITL-Approvers<br/>User hitl.approver"]
+      AdminU["User hitl.admin"]
+    end
+    subgraph S1C["Instance and Cases"]
+      Instance["Amazon Connect instance<br/>Contact Lens, flow logs"]
+      Cases["Amazon Connect Cases<br/>HITL Refund Approval"]
+      Profiles["Customer Profiles"]
+    end
+    subgraph S1S["Storage"]
+      S3["S3 storage and<br/>access-logs buckets"]
+      KMS1["KMS key<br/>storage and secrets"]
+    end
+    subgraph S1D["Deploy-time only: custom resources and secrets"]
+      Secrets["Secrets Manager<br/>user passwords and<br/>ACXD API key, encrypted<br/>by the storage KMS key"]
+      CCfg["Lambda CasesConfig<br/>Custom::CasesModelConfig"]
+      LkA["Lambda AdminLookup<br/>Custom::ConnectLookup"]
+      IAM1["IAM role per Lambda"]
+    end
+  end
+
+  %% Runtime, numbered in process order
+  Caller -->|"(1) calls"| Phone
+  Phone -->|"(2)"| FIn
+  App <-->|"(3) AI conversation<br/>(9a) live resume"| FIn
+  FIn <-->|"(4) CreateCase<br/>(9a) Wait event"| Cases
+  FIn -->|"(5) CreateTask"| FTask
+  FTask -->|"(6) to queue"| Queue
+  Queue -->|"(7) route task"| Approver
+  Cases <-->|"(8) review, save decision"| Approver
+  Cases -->|"(9b) event stream"| EB
+  EB -->|"(10)"| Rule
+  Rule -->|"(10)"| LDec
+  Cases <-->|"(11) check case"| LDec
+  LDec -->|"(11) claim"| DDB
+  LDec -->|"(12) outbound call"| FOut
+  FOut -->|"(13) press 1"| Caller2
+  App <-->|"(13) AI resume"| FOut
+  Sched -->|"(14)"| LRec
+  Cases <-->|"(14) sweep"| LRec
+  LRec -->|"(14) attempts"| DDB
+  LRec -->|"(14) retry call"| FOut
+  Rule -->|"(15) undeliverable"| DLQ
+  LDec -->|"(15) failed"| DLQ
+  DLQ --> CW
+  Instance -->|"recordings"| S3
+
+  %% Static relationships
+  Instance --- Cases
+  Cases --- Profiles
+  KMS1 --- S3
+  KMS2 --- DLQ
+
+  %% Deploy time
+  Acxd -.->|"read API key"| Secrets
+  Acxd -.->|"deploy HITLmain"| App
+  Acxd -.->|"app IDs"| FIn
+  LkF -.->|"hold music"| FIn
+  PNF -.->|"associate"| Phone
+  LkA -.->|"profile ARNs"| AdminU
+  CCfg -.->|"options, event stream"| Cases
+
+  classDef person fill:#eaf7ea,stroke:#2e7d32,color:#000
+  classDef ext fill:#f3f3f3,stroke:#666,color:#000
+  classDef rt fill:#e8f1fb,stroke:#1f6fb2,color:#000
+  classDef cr fill:#fff4e5,stroke:#c77700,stroke-dasharray:4 3,color:#000
+  class Caller,Caller2,Approver person
+  class EB,App ext
+  class Instance,Queue,AdminU,Cases,Profiles,S3,KMS1,Secrets rt
+  class Phone,FIn,FTask,FOut,Rule,Sched,LDec,LRec,DDB,DLQ,KMS2,CW rt
+  class LkA,CCfg,Acxd,LkF,PNF,IAM1,IAM2 cr
+  style S1 fill:#fbfbfb,stroke:#1f6fb2
+  style S2 fill:#fbfbfb,stroke:#6a1fb2
+  style S1D fill:#fffaf2,stroke:#c77700,stroke-dasharray:4 3
+  style S1C fill:#ffffff,stroke:#9bbbd9
+  style S1R fill:#ffffff,stroke:#9bbbd9
+  style S1S fill:#ffffff,stroke:#9bbbd9
+  style S2F fill:#ffffff,stroke:#b9a0d6
+  style S2C fill:#ffffff,stroke:#b9a0d6
+  style S2D fill:#fffaf2,stroke:#c77700,stroke-dasharray:4 3

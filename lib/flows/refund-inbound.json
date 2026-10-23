@@ -1,0 +1,1078 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "8d081465-65be-42f3-ba1c-0ae97741126b",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 40,
+      "y": 40
+    },
+    "ActionMetadata": {
+      "21bf106b-44ab-402f-90e3-bb1aea6c54b2": {
+        "position": {
+          "x": 353.6,
+          "y": 15.2
+        },
+        "children": [
+          "c927f2e6-451c-4210-8d4a-b0240f2f3478"
+        ],
+        "parameters": {
+          "TextToSpeechVoice": {
+            "languageCode": "en-GB"
+          },
+          "TextToSpeechEngine": {
+            "voiceProvider": "connect:agentic"
+          }
+        },
+        "overrideConsoleVoice": true,
+        "fragments": {
+          "SetContactData": "c927f2e6-451c-4210-8d4a-b0240f2f3478"
+        },
+        "overrideLanguageAttribute": true
+      },
+      "c927f2e6-451c-4210-8d4a-b0240f2f3478": {
+        "position": {
+          "x": 353.6,
+          "y": 15.2
+        },
+        "dynamicParams": []
+      },
+      "8d081465-65be-42f3-ba1c-0ae97741126b": {
+        "position": {
+          "x": 138.4,
+          "y": 40
+        }
+      },
+      "72763ad5-9738-4e3f-aca7-0429ad4e7412": {
+        "position": {
+          "x": 575.2,
+          "y": 23.2
+        }
+      },
+      "55210f15-cffe-41b8-b9f7-6ba3ba1fee7d": {
+        "position": {
+          "x": 2690.4,
+          "y": 11.2
+        },
+        "parameters": {
+          "CaseRequestFields": {
+            "{{Field.holdOutcome}}": {
+              "displayName": "resumed"
+            }
+          },
+          "caseId": {
+            "useDynamic": true
+          }
+        },
+        "action": "updateCaseAction",
+        "requestFieldsOptions": {
+          "{{Field.holdOutcome}}": "resumed"
+        }
+      },
+      "38acee82-b86e-4e42-86c4-b55026b9482c": {
+        "position": {
+          "x": 1140.8,
+          "y": 201.6
+        }
+      },
+      "a56eaf3f-92cd-48c4-acae-9b255e3e52b7": {
+        "position": {
+          "x": 2478.4,
+          "y": -553.6
+        }
+      },
+      "63d8eccb-6713-4d60-997d-5b47bcd7acb3": {
+        "position": {
+          "x": 2220,
+          "y": -546.4
+        },
+        "parameters": {
+          "CaseRequestFields": {
+            "{{Field.holdOutcome}}": {
+              "displayName": "timeout"
+            }
+          },
+          "caseId": {
+            "useDynamic": true
+          }
+        },
+        "action": "updateCaseAction",
+        "requestFieldsOptions": {
+          "{{Field.holdOutcome}}": "timeout"
+        }
+      },
+      "4a704358-1a28-4753-8ef7-065d5487aad8": {
+        "position": {
+          "x": 2276,
+          "y": -236
+        }
+      },
+      "54e4ffaa-4eae-4dea-8501-4fe2f93059af": {
+        "position": {
+          "x": 2515.2,
+          "y": -288
+        }
+      },
+      "b5337a98-85d0-4307-b619-cd338f652c17": {
+        "position": {
+          "x": 2782.4,
+          "y": -322.4
+        },
+        "parameters": {
+          "PromptId": {
+            "displayName": "Music_Pop_ThrowYourselfInFrontOfIt_Inst.wav"
+          }
+        },
+        "promptName": "Music_Pop_ThrowYourselfInFrontOfIt_Inst.wav"
+      },
+      "6ca65728-baea-4c6e-b3e0-c7ea9e03e32b": {
+        "position": {
+          "x": 2458.4,
+          "y": 12.8
+        },
+        "parameters": {
+          "Attributes": {
+            "approvalStatus": {
+              "useDynamic": true
+            },
+            "approvedAmount": {
+              "useDynamic": true
+            }
+          }
+        },
+        "dynamicParams": [
+          "approvalStatus",
+          "approvedAmount"
+        ]
+      },
+      "b1babe05-9928-4998-8e1b-a16a4aee6f62": {
+        "position": {
+          "x": 2007.2,
+          "y": -280.8
+        },
+        "parameters": {
+          "TimeLimitSeconds": {
+            "unit": 1
+          },
+          "MinimumWaitTimeSeconds": {
+            "unit": 1
+          }
+        },
+        "timeoutUnit": {
+          "display": "Seconds",
+          "value": "second"
+        }
+      },
+      "4876362f-d0bf-4db5-9e1b-bd55bd719c74": {
+        "position": {
+          "x": 2228.8,
+          "y": 15.2
+        },
+        "parameters": {
+          "CaseResponseFields": [
+            {
+              "displayName": "approvalStatus"
+            },
+            {
+              "displayName": "approvedAmount"
+            }
+          ],
+          "CaseRequestFields": {
+            "case_id": {
+              "useDynamic": true
+            }
+          }
+        },
+        "action": "getCaseAction",
+        "requestFieldsOptions": {},
+        "responseFieldsOptions": {
+          "{{Field.approvalStatus}}": "approvalStatus",
+          "{{Field.approvedAmount}}": "approvedAmount"
+        }
+      },
+      "c67ca4da-0c40-4d47-beab-ed275c351313": {
+        "position": {
+          "x": 818.4,
+          "y": 25.6
+        },
+        "isFriendlyName": false,
+        "parameters": {
+          "AgentConfiguration": {
+            "WorkspaceId": {
+              "displayName": "{{AcxdWorkspaceName}}",
+              "useDropdown": "true"
+            },
+            "ApplicationId": {
+              "displayName": "{{AcxdApplicationName}}"
+            },
+            "Alias": {
+              "displayName": "Production"
+            }
+          },
+          "SpeechRecognitionConfiguration": {
+            "SpeechRecognitionEngine": {
+              "displayName": "Amazon Connect agentic voice (recommended)"
+            }
+          },
+          "AudioFillerConfiguration": {
+            "AudioType": {
+              "displayName": "Typing - Quiet Qwerty"
+            }
+          }
+        }
+      },
+      "43777fab-cdfb-41c1-b6a1-04eec9207b88": {
+        "position": {
+          "x": 2944.8,
+          "y": 2.4
+        },
+        "isFriendlyName": false,
+        "parameters": {
+          "AgentConfiguration": {
+            "WorkspaceId": {
+              "displayName": "{{AcxdWorkspaceName}}",
+              "useDropdown": "true"
+            },
+            "ContextVariables": {
+              "approvalStatus": {
+                "displayName": "approvalStatus",
+                "useDynamic": true
+              },
+              "approvedAmount": {
+                "displayName": "approvedAmount",
+                "useDynamic": true
+              },
+              "adjustment": {
+                "displayName": "adjustment",
+                "useDynamic": true
+              },
+              "currentAmount": {
+                "displayName": "currentAmount",
+                "useDynamic": true
+              },
+              "expectedAmount": {
+                "displayName": "expectedAmount",
+                "useDynamic": true
+              },
+              "reason": {
+                "displayName": "reason",
+                "useDynamic": true
+              },
+              "conversationSummary": {
+                "displayName": "conversationSummary",
+                "useDynamic": true
+              },
+              "accountId": {
+                "displayName": "accountId",
+                "useDynamic": true
+              },
+              "caseId": {
+                "displayName": "caseId",
+                "useDynamic": true
+              },
+              "resumeMode": {
+                "displayName": "resumeMode"
+              }
+            },
+            "ApplicationId": {
+              "displayName": "{{AcxdApplicationName}}"
+            },
+            "Alias": {
+              "displayName": "Production"
+            }
+          },
+          "SpeechRecognitionConfiguration": {
+            "SpeechRecognitionEngine": {
+              "displayName": "Amazon Connect agentic voice (recommended)"
+            }
+          },
+          "AudioFillerConfiguration": {
+            "AudioType": {
+              "displayName": "Typing - Quiet Qwerty"
+            }
+          }
+        }
+      },
+      "21a13afa-cba6-4ae2-8a4a-af9b59936690": {
+        "position": {
+          "x": 1034.4,
+          "y": -144.8
+        },
+        "parameters": {
+          "Attributes": {
+            "accountId": {
+              "useDynamic": true
+            },
+            "currentAmount": {
+              "useDynamic": true
+            },
+            "expectedAmount": {
+              "useDynamic": true
+            },
+            "reason": {
+              "useDynamic": true
+            },
+            "customerIntent": {
+              "useDynamic": true
+            },
+            "conversationSummary": {
+              "useDynamic": true
+            },
+            "adjustment": {
+              "useDynamic": true
+            },
+            "callbackNumber": {
+              "useDynamic": true
+            }
+          }
+        },
+        "dynamicParams": [
+          "accountId",
+          "currentAmount",
+          "expectedAmount",
+          "reason",
+          "customerIntent",
+          "conversationSummary",
+          "adjustment",
+          "callbackNumber"
+        ]
+      },
+      "218359f9-1769-4d0d-bd7f-af4803302c67": {
+        "position": {
+          "x": 1260.8,
+          "y": -176
+        },
+        "parameters": {
+          "CaseTemplateId": {
+            "displayName": "HITL Refund Approval"
+          },
+          "CaseRequestFields": {
+            "{{Field.adjustment}}": {
+              "useDynamic": true
+            },
+            "{{Field.approvalStatus}}": {
+              "displayName": "pending"
+            },
+            "{{Field.callbackNumber}}": {
+              "useDynamic": true
+            },
+            "{{Field.conversationSummary}}": {
+              "useDynamic": true
+            },
+            "{{Field.currentAmount}}": {
+              "useDynamic": true
+            },
+            "{{Field.expectedAmount}}": {
+              "useDynamic": true
+            },
+            "{{Field.holdOutcome}}": {
+              "displayName": "holding"
+            },
+            "{{Field.reason}}": {
+              "useDynamic": true
+            },
+            "status": {
+              "displayName": "Open"
+            }
+          }
+        },
+        "action": "createCaseAction",
+        "templateName": "HITL Refund Approval",
+        "requestFieldsOptions": {
+          "{{Field.approvalStatus}}": "pending",
+          "{{Field.holdOutcome}}": "holding",
+          "status": "Open"
+        },
+        "requiredFieldsOptions": []
+      },
+      "9cad4b42-a221-4ce6-b277-50a4c680d5e6": {
+        "position": {
+          "x": 3219.2,
+          "y": -68.8
+        }
+      },
+      "794869ea-962a-46af-838a-a62431138b0d": {
+        "position": {
+          "x": 1756,
+          "y": -241.6
+        },
+        "parameters": {
+          "QueueId": {
+            "displayName": "HITL-Billing-Approvals"
+          }
+        },
+        "queue": {
+          "text": "HITL-Billing-Approvals",
+          "id": "{{ApprovalsQueueArn}}"
+        }
+      },
+      "2b458e06-d4d9-4f23-af0b-d2d54c96640b": {
+        "position": {
+          "x": 1410.4,
+          "y": -421.6
+        },
+        "parameters": {
+          "Attributes": {
+            "caseId": {
+              "useDynamic": true
+            }
+          }
+        },
+        "dynamicParams": [
+          "caseId"
+        ]
+      },
+      "8f9757b5-f2fe-4571-8f56-9fba1790d98a": {
+        "position": {
+          "x": 1538.4,
+          "y": -191.2
+        },
+        "parameters": {
+          "ContactFlowId": {
+            "displayName": "HITL-Approval-Task"
+          },
+          "Attributes": {
+            "caseId": {
+              "useDynamic": true
+            }
+          }
+        },
+        "ContactFlow": {
+          "text": "HITL-Approval-Task"
+        }
+      }
+    },
+    "Annotations": []
+  },
+  "Actions": [
+    {
+      "Parameters": {
+        "TextToSpeechVoice": "AMY",
+        "TextToSpeechEngine": "connect:agentic"
+      },
+      "Identifier": "21bf106b-44ab-402f-90e3-bb1aea6c54b2",
+      "Type": "UpdateContactTextToSpeechVoice",
+      "Transitions": {
+        "NextAction": "c927f2e6-451c-4210-8d4a-b0240f2f3478",
+        "Errors": [
+          {
+            "NextAction": "72763ad5-9738-4e3f-aca7-0429ad4e7412",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "LanguageCode": "en-GB"
+      },
+      "Identifier": "c927f2e6-451c-4210-8d4a-b0240f2f3478",
+      "Type": "UpdateContactData",
+      "Transitions": {
+        "NextAction": "72763ad5-9738-4e3f-aca7-0429ad4e7412",
+        "Errors": [
+          {
+            "NextAction": "72763ad5-9738-4e3f-aca7-0429ad4e7412",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "FlowLoggingBehavior": "Enabled"
+      },
+      "Identifier": "8d081465-65be-42f3-ba1c-0ae97741126b",
+      "Type": "UpdateFlowLoggingBehavior",
+      "Transitions": {
+        "NextAction": "21bf106b-44ab-402f-90e3-bb1aea6c54b2"
+      }
+    },
+    {
+      "Parameters": {
+        "VoiceBehavior": {
+          "VoiceRecordingBehavior": {
+            "RecordedParticipants": [
+              "Agent",
+              "Customer"
+            ],
+            "IVRRecordingBehavior": "Enabled"
+          },
+          "VoiceAnalyticsBehavior": {
+            "Enabled": "True",
+            "AnalyticsLanguage": "en-GB",
+            "AnalyticsModes": [
+              "RealTime",
+              "AutomatedInteraction"
+            ],
+            "ConversationalAnalyticsRedactionConfiguration": {
+              "Enabled": "False"
+            },
+            "SentimentConfiguration": {
+              "Enabled": "True"
+            },
+            "SummaryConfiguration": {
+              "SummaryModes": [
+                "PostContact",
+                "AutomatedInteraction"
+              ]
+            }
+          }
+        }
+      },
+      "Identifier": "72763ad5-9738-4e3f-aca7-0429ad4e7412",
+      "Type": "UpdateContactRecordingAndAnalyticsBehavior",
+      "Transitions": {
+        "NextAction": "c67ca4da-0c40-4d47-beab-ed275c351313",
+        "Errors": [
+          {
+            "NextAction": "c67ca4da-0c40-4d47-beab-ed275c351313",
+            "ErrorType": "NoMatchingError"
+          },
+          {
+            "NextAction": "c67ca4da-0c40-4d47-beab-ed275c351313",
+            "ErrorType": "ChannelMismatch"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "LinkContactToCase": "true",
+        "CaseId": "$.Case.case_id",
+        "CaseRequestFields": {
+          "{{Field.holdOutcome}}": "resumed"
+        }
+      },
+      "Identifier": "55210f15-cffe-41b8-b9f7-6ba3ba1fee7d",
+      "Type": "UpdateCase",
+      "Transitions": {
+        "NextAction": "43777fab-cdfb-41c1-b6a1-04eec9207b88",
+        "Errors": [
+          {
+            "NextAction": "43777fab-cdfb-41c1-b6a1-04eec9207b88",
+            "ErrorType": "ContactNotLinked"
+          },
+          {
+            "NextAction": "43777fab-cdfb-41c1-b6a1-04eec9207b88",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Sorry, something went wrong on our side. Please call back and we'll sort it out."
+      },
+      "Identifier": "38acee82-b86e-4e42-86c4-b55026b9482c",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "9cad4b42-a221-4ce6-b277-50a4c680d5e6",
+        "Errors": [
+          {
+            "NextAction": "9cad4b42-a221-4ce6-b277-50a4c680d5e6",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Your request is logged, so we won't keep you on hold. We'll call you back on this number as soon as the approver has decided."
+      },
+      "Identifier": "a56eaf3f-92cd-48c4-acae-9b255e3e52b7",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "9cad4b42-a221-4ce6-b277-50a4c680d5e6",
+        "Errors": [
+          {
+            "NextAction": "9cad4b42-a221-4ce6-b277-50a4c680d5e6",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "LinkContactToCase": "true",
+        "CaseId": "$.Case.case_id",
+        "CaseRequestFields": {
+          "{{Field.holdOutcome}}": "timeout"
+        }
+      },
+      "Identifier": "63d8eccb-6713-4d60-997d-5b47bcd7acb3",
+      "Type": "UpdateCase",
+      "Transitions": {
+        "NextAction": "a56eaf3f-92cd-48c4-acae-9b255e3e52b7",
+        "Errors": [
+          {
+            "NextAction": "a56eaf3f-92cd-48c4-acae-9b255e3e52b7",
+            "ErrorType": "ContactNotLinked"
+          },
+          {
+            "NextAction": "a56eaf3f-92cd-48c4-acae-9b255e3e52b7",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "LoopCount": "6"
+      },
+      "Identifier": "4a704358-1a28-4753-8ef7-065d5487aad8",
+      "Type": "Loop",
+      "Transitions": {
+        "NextAction": "9cad4b42-a221-4ce6-b277-50a4c680d5e6",
+        "Conditions": [
+          {
+            "NextAction": "54e4ffaa-4eae-4dea-8501-4fe2f93059af",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "ContinueLooping"
+              ]
+            }
+          },
+          {
+            "NextAction": "9cad4b42-a221-4ce6-b277-50a4c680d5e6",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "DoneLooping"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "54e4ffaa-4eae-4dea-8501-4fe2f93059af",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Thanks for holding. The approver is reviewing your request."
+      },
+      "Identifier": "54e4ffaa-4eae-4dea-8501-4fe2f93059af",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "b5337a98-85d0-4307-b619-cd338f652c17",
+        "Errors": [
+          {
+            "NextAction": "63d8eccb-6713-4d60-997d-5b47bcd7acb3",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "PromptId": "{{HoldMusicPromptArn}}"
+      },
+      "Identifier": "b5337a98-85d0-4307-b619-cd338f652c17",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "4a704358-1a28-4753-8ef7-065d5487aad8",
+        "Errors": [
+          {
+            "NextAction": "4a704358-1a28-4753-8ef7-065d5487aad8",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "approvalStatus": "$.Case.{{Field.approvalStatus}}",
+          "approvedAmount": "$.Case.{{Field.approvedAmount}}"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "6ca65728-baea-4c6e-b3e0-c7ea9e03e32b",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "55210f15-cffe-41b8-b9f7-6ba3ba1fee7d",
+        "Errors": [
+          {
+            "NextAction": "55210f15-cffe-41b8-b9f7-6ba3ba1fee7d",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "TimeLimitSeconds": "120",
+        "ContinueExecution": "TRUE",
+        "InterruptibleEvents": {
+          "Decision": {
+            "CaseAttributeEvent": {
+              "Identifier": "$.Case.case_id",
+              "Expression": {
+                "OrExpression": [
+                  {
+                    "StringCondition": {
+                      "FieldName": "{{Field.approvalStatus}}",
+                      "ComparisonType": "Equals",
+                      "Value": "approved"
+                    }
+                  },
+                  {
+                    "StringCondition": {
+                      "FieldName": "{{Field.approvalStatus}}",
+                      "ComparisonType": "Equals",
+                      "Value": "rejected"
+                    }
+                  },
+                  {
+                    "StringCondition": {
+                      "FieldName": "{{Field.approvalStatus}}",
+                      "ComparisonType": "Equals",
+                      "Value": "partial"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "MinimumWaitTimeSeconds": "5"
+      },
+      "Identifier": "b1babe05-9928-4998-8e1b-a16a4aee6f62",
+      "Type": "Wait",
+      "Transitions": {
+        "NextAction": "63d8eccb-6713-4d60-997d-5b47bcd7acb3",
+        "Conditions": [
+          {
+            "NextAction": "4a704358-1a28-4753-8ef7-065d5487aad8",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "Continue"
+              ]
+            }
+          },
+          {
+            "NextAction": "4876362f-d0bf-4db5-9e1b-bd55bd719c74",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "Decision"
+              ]
+            }
+          },
+          {
+            "NextAction": "63d8eccb-6713-4d60-997d-5b47bcd7acb3",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "WaitCompleted"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "63d8eccb-6713-4d60-997d-5b47bcd7acb3",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "LinkContactToCase": "true",
+        "GetLastUpdatedCase": "false",
+        "CaseResponseFields": [
+          "{{Field.approvalStatus}}",
+          "{{Field.approvedAmount}}"
+        ],
+        "CaseRequestFields": {
+          "case_id": "$.Case.case_id"
+        }
+      },
+      "Identifier": "4876362f-d0bf-4db5-9e1b-bd55bd719c74",
+      "Type": "GetCase",
+      "Transitions": {
+        "NextAction": "6ca65728-baea-4c6e-b3e0-c7ea9e03e32b",
+        "Errors": [
+          {
+            "NextAction": "63d8eccb-6713-4d60-997d-5b47bcd7acb3",
+            "ErrorType": "ContactNotLinked"
+          },
+          {
+            "NextAction": "63d8eccb-6713-4d60-997d-5b47bcd7acb3",
+            "ErrorType": "MultipleFound"
+          },
+          {
+            "NextAction": "63d8eccb-6713-4d60-997d-5b47bcd7acb3",
+            "ErrorType": "NoneFound"
+          },
+          {
+            "NextAction": "63d8eccb-6713-4d60-997d-5b47bcd7acb3",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "c67ca4da-0c40-4d47-beab-ed275c351313",
+      "Type": "ConnectParticipantWithAgenticCX",
+      "Parameters": {
+        "AgentConfiguration": {
+          "WorkspaceId": "{{AcxdWorkspaceId}}",
+          "ContextVariables": {
+            "callerPhone": "$.CustomerEndpoint.Address"
+          },
+          "ApplicationId": "{{AcxdApplicationId}}",
+          "Alias": "{{AcxdAlias}}"
+        },
+        "SpeechRecognitionConfiguration": {
+          "SpeechRecognitionEngine": "AMAZON_AGENTIC_VOICE"
+        },
+        "AudioFillerConfiguration": {
+          "Enabled": true,
+          "AudioType": "TYPING_QUIET_QWERTY",
+          "StartDelayInMilliseconds": 2500,
+          "MinimumPlayDurationInMilliseconds": 3000,
+          "ResponseDeliveryDelayInMilliseconds": 500
+        }
+      },
+      "Transitions": {
+        "NextAction": "38acee82-b86e-4e42-86c4-b55026b9482c",
+        "Errors": [
+          {
+            "NextAction": "38acee82-b86e-4e42-86c4-b55026b9482c",
+            "ErrorType": "NoMatchingError"
+          },
+          {
+            "NextAction": "9cad4b42-a221-4ce6-b277-50a4c680d5e6",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "38acee82-b86e-4e42-86c4-b55026b9482c",
+            "ErrorType": "InputTimeLimitExceeded"
+          }
+        ],
+        "Conditions": [
+          {
+            "NextAction": "21a13afa-cba6-4ae2-8a4a-af9b59936690",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "Escalation"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "43777fab-cdfb-41c1-b6a1-04eec9207b88",
+      "Type": "ConnectParticipantWithAgenticCX",
+      "Parameters": {
+        "AgentConfiguration": {
+          "WorkspaceId": "{{AcxdWorkspaceId}}",
+          "ContextVariables": {
+            "approvalStatus": "$.Attributes.approvalStatus",
+            "approvedAmount": "$.Attributes.approvedAmount",
+            "adjustment": "$.Attributes.adjustment",
+            "currentAmount": "$.Attributes.currentAmount",
+            "expectedAmount": "$.Attributes.expectedAmount",
+            "reason": "$.Attributes.reason",
+            "conversationSummary": "$.Attributes.conversationSummary",
+            "accountId": "$.Attributes.accountId",
+            "caseId": "$.Attributes.caseId",
+            "resumeMode": "live"
+          },
+          "ApplicationId": "{{AcxdApplicationId}}",
+          "Alias": "{{AcxdAlias}}"
+        },
+        "SpeechRecognitionConfiguration": {
+          "SpeechRecognitionEngine": "AMAZON_AGENTIC_VOICE"
+        },
+        "AudioFillerConfiguration": {
+          "Enabled": true,
+          "AudioType": "TYPING_QUIET_QWERTY",
+          "StartDelayInMilliseconds": 2500,
+          "MinimumPlayDurationInMilliseconds": 3000,
+          "ResponseDeliveryDelayInMilliseconds": 500
+        }
+      },
+      "Transitions": {
+        "NextAction": "9cad4b42-a221-4ce6-b277-50a4c680d5e6",
+        "Errors": [
+          {
+            "NextAction": "9cad4b42-a221-4ce6-b277-50a4c680d5e6",
+            "ErrorType": "NoMatchingError"
+          },
+          {
+            "NextAction": "9cad4b42-a221-4ce6-b277-50a4c680d5e6",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "9cad4b42-a221-4ce6-b277-50a4c680d5e6",
+            "ErrorType": "InputTimeLimitExceeded"
+          }
+        ],
+        "Conditions": [
+          {
+            "NextAction": "9cad4b42-a221-4ce6-b277-50a4c680d5e6",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "Escalation"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "accountId": "$.AgenticCX.ContextVariables.accountId",
+          "currentAmount": "$.AgenticCX.ContextVariables.currentAmount",
+          "expectedAmount": "$.AgenticCX.ContextVariables.expectedAmount",
+          "reason": "$.AgenticCX.ContextVariables.reason",
+          "customerIntent": "$.AgenticCX.ContextVariables.customerIntent",
+          "conversationSummary": "$.AgenticCX.ContextVariables.conversationSummary",
+          "adjustment": "$.AgenticCX.ContextVariables.adjustment",
+          "callbackNumber": "$.CustomerEndpoint.Address"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "21a13afa-cba6-4ae2-8a4a-af9b59936690",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "218359f9-1769-4d0d-bd7f-af4803302c67",
+        "Errors": [
+          {
+            "NextAction": "218359f9-1769-4d0d-bd7f-af4803302c67",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "LinkContactToCase": "true",
+        "CaseTemplateId": "{{CasesTemplateId}}",
+        "CaseRequestFields": {
+          "{{Field.adjustment}}": "$.Attributes.adjustment",
+          "{{Field.approvalStatus}}": "pending",
+          "assigned_queue": "{{ApprovalsQueueArn}}",
+          "{{Field.callbackNumber}}": "$.Attributes.callbackNumber",
+          "{{Field.conversationSummary}}": "$.Attributes.conversationSummary",
+          "{{Field.currentAmount}}": "$.Attributes.currentAmount",
+          "{{Field.expectedAmount}}": "$.Attributes.expectedAmount",
+          "{{Field.holdOutcome}}": "holding",
+          "{{Field.reason}}": "$.Attributes.reason",
+          "status": "open",
+          "title": "Refund approval"
+        }
+      },
+      "Identifier": "218359f9-1769-4d0d-bd7f-af4803302c67",
+      "Type": "CreateCase",
+      "Transitions": {
+        "NextAction": "2b458e06-d4d9-4f23-af0b-d2d54c96640b",
+        "Errors": [
+          {
+            "NextAction": "2b458e06-d4d9-4f23-af0b-d2d54c96640b",
+            "ErrorType": "ContactNotLinked"
+          },
+          {
+            "NextAction": "2b458e06-d4d9-4f23-af0b-d2d54c96640b",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "9cad4b42-a221-4ce6-b277-50a4c680d5e6",
+      "Type": "DisconnectParticipant",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {
+        "MetricType": "NumberOfAgentsAvailable",
+        "QueueId": "{{ApprovalsQueueArn}}"
+      },
+      "Identifier": "794869ea-962a-46af-838a-a62431138b0d",
+      "Type": "CheckMetricData",
+      "Transitions": {
+        "NextAction": "b1babe05-9928-4998-8e1b-a16a4aee6f62",
+        "Conditions": [
+          {
+            "NextAction": "b1babe05-9928-4998-8e1b-a16a4aee6f62",
+            "Condition": {
+              "Operator": "NumberGreaterThan",
+              "Operands": [
+                "0"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "63d8eccb-6713-4d60-997d-5b47bcd7acb3",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "b1babe05-9928-4998-8e1b-a16a4aee6f62",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "caseId": "$.Case.case_id"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "2b458e06-d4d9-4f23-af0b-d2d54c96640b",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "8f9757b5-f2fe-4571-8f56-9fba1790d98a",
+        "Errors": [
+          {
+            "NextAction": "8f9757b5-f2fe-4571-8f56-9fba1790d98a",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Name": "Refund approval: £$.Attributes.adjustment",
+        "ContactFlowId": "{{ApprovalTaskFlowArn}}",
+        "Description": "Account $.Attributes.accountId. Current bill £$.Attributes.currentAmount, expected £$.Attributes.expectedAmount. Requested credit £$.Attributes.adjustment. Reason: $.Attributes.reason. Case ID: $.Case.case_id",
+        "Attributes": {
+          "caseId": "$.Case.case_id"
+        },
+        "RelatedContact": "CURRENT"
+      },
+      "Identifier": "8f9757b5-f2fe-4571-8f56-9fba1790d98a",
+      "Type": "CreateTask",
+      "Transitions": {
+        "NextAction": "794869ea-962a-46af-838a-a62431138b0d",
+        "Errors": [
+          {
+            "NextAction": "9cad4b42-a221-4ce6-b277-50a4c680d5e6",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    }
+  ]
+}

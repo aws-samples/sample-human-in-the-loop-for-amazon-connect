@@ -1,0 +1,162 @@
+---
+config:
+  flowchart:
+    useMaxWidth: false
+    nodeSpacing: 30
+    rankSpacing: 45
+---
+flowchart TD
+  Start(["Customer calls<br/>the demo number"]) --> Setup["HITL-Refund-Inbound setup<br/>logs, voice, recording,<br/>Contact Lens, errors continue"]
+  Setup --> AI1["AI agent block 1<br/>HITLmain, callerPhone"]
+
+  subgraph HM["HITLmain in hitl-app, Agentic CX Designer"]
+    H0{"approvalStatus<br/>in context?"}
+    H2["Demo data, then<br/>generative journey,<br/>Claude Haiku 4.5: expected<br/>amount and reason, confirm"]
+    H2E["Says: having trouble,<br/>please call back"]
+    H4["Fixed values:<br/>expected £100, credit £400<br/>then summary"]
+    H5{"Under £20, or up to £50<br/>on a bill over £500?"}
+    H6["Says: credit applied"]
+    H7(["Escalate: says an<br/>approver will look,<br/>returns Escalation"])
+    H8{"Decision value"}
+    H9["Says: approved,<br/>credit applied"]
+    H10["Says: partial<br/>credit applied"]
+    H11["Says: not agreed,<br/>case ID logged"]
+    H12["Says: no<br/>decision yet"]
+    HT(["terminate"])
+    H0 -->|"no: first call"| H2
+    H2 -->|"timeout or failure"| H2E --> HT
+    H2 -->|"DisputeCaptured"| H4 --> H5
+    H5 -->|"yes"| H6 --> HT
+    H5 -->|"no, always for the demo"| H7
+    H0 -->|"yes: resume"| H8
+    H8 -->|"approved"| H9 --> HT
+    H8 -->|"partial"| H10 --> HT
+    H8 -->|"rejected"| H11 --> HT
+    H8 -->|"other"| H12 --> HT
+  end
+  AI1 <-.->|"runs"| H0
+
+  AI1 -->|"default, error,<br/>input timeout"| Sorry1["Says: something<br/>went wrong,<br/>please call back"]
+  AI1 -->|"NoMatchingCondition"| Disc
+  Sorry1 --> Disc
+  AI1 -->|"Escalation"| CreateCase["Save context as attributes<br/>CreateCase: pending,<br/>holding, set caseId<br/>errors continue"]
+  CreateCase --> CreateTask["CreateTask<br/>Refund approval, runs<br/>HITL-Approval-Task"]
+  CreateTask -->|"error"| Disc
+  CreateTask -->|"ok"| Avail{"Approvers<br/>available?"}
+  Avail -->|"none"| Timeout
+  Avail -->|"1 or more,<br/>or metric error"| Wait["Wait on the case<br/>max 120 s, for approved,<br/>partial or rejected"]
+
+  Wait -->|"Continue: runs<br/>while waiting"| Loop{"Hold loop,<br/>up to 6 times"}
+  Loop -->|"continue or error"| Hold["Says: approver is<br/>reviewing, then<br/>hold music"]
+  Hold -->|"ok, or music error"| Loop
+  Hold -->|"message error"| Timeout
+  Loop -->|"done looping"| Disc
+
+  Wait -->|"Decision event"| GetCase{"GetCase: decision<br/>and approved credit"}
+  Wait -->|"120 s passed<br/>or error"| Timeout
+  GetCase -->|"not found or error"| Timeout
+  GetCase -->|"ok"| Resumed["Set decision attributes<br/>UpdateCase: holdOutcome<br/>resumed"]
+  Resumed --> AI2["AI agent block 2<br/>HITLmain, resumeMode<br/>live"]
+  H0 <-.->|"runs"| AI2
+  AI2 -->|"any outcome"| Disc
+
+  Timeout["UpdateCase: holdOutcome<br/>timeout. Says: we<br/>will call you back"] --> Disc(["Caller disconnected"])
+
+  subgraph TF["HITL-Approval-Task and the approver"]
+    T1["GetCase links task<br/>to case, set queue<br/>HITL-Billing-Approvals"]
+    T3["Transfer to queue"]
+    TEnd(["Task flow ends"])
+    T5["Routed via<br/>HITL-Approvers. Approver<br/>accepts, case opens"]
+    T6{"Approval<br/>decision"}
+    T7["Enter Approved credit<br/>required by case rule"]
+    T8["Save the case"]
+    T1 -->|"set queue error"| TEnd
+    T1 -->|"ok"| T3
+    T3 -->|"at capacity or error"| TEnd
+    T3 -->|"queued"| T5 --> T6
+    T6 -->|"Approved or<br/>Partially approved"| T7 --> T8
+    T6 -->|"Rejected"| T8
+  end
+  CreateTask -.->|"task contact"| T1
+  Wait <-.->|"live: listens for<br/>the saved decision"| T8
+
+  subgraph CB["Callback: CaseDecision and Reconciler Lambdas"]
+    E1["EventBridge rule<br/>CASE.UPDATED,<br/>approvalStatus changed"]
+    R1["Reconciler, every 5 min<br/>open decided cases<br/>from the last 60 min"]
+    P1{"Decided, open, not live,<br/>caller gone?"}
+    P3{"E.164 number<br/>starting +44?"}
+    P4{"Ledger claim won?"}
+    Skip(["Skip"])
+    Term(["Ledger<br/>FAILED_NO_NUMBER or<br/>BLOCKED_DESTINATION"])
+    Dial["StartOutboundVoiceContact<br/>HITL-Refund-Outcome<br/>attempt n"]
+    DialErr["Dial error: release<br/>claim and retry, then<br/>dead-letter queue"]
+    E1 --> P1
+    R1 --> P1
+    P1 -->|"no"| Skip
+    P1 -->|"yes"| P3
+    P3 -->|"no"| Term
+    P3 -->|"yes"| P4
+    P4 -->|"no: duplicate"| Skip
+    P4 -->|"yes"| Dial
+    Dial -->|"error"| DialErr
+    DialErr -.->|"EventBridge and<br/>Lambda retries"| E1
+  end
+  T8 -->|"case event stream"| E1
+
+  subgraph OF["HITL-Refund-Outcome, the callback"]
+    U1["Logs, voice, recording<br/>GetCase links the call"]
+    U2{"Pressed 1?<br/>asked twice, 8 s"}
+    U4["Set callbackReached true"]
+    AI3["AI agent block 3<br/>HITLmain, resumeMode<br/>callback"]
+    U5{"finalAttempt?"}
+    U6["Says: missed you,<br/>please call us back"]
+    U7["Says: missed you,<br/>we will try again"]
+    U8["Says: having trouble,<br/>we will be in touch"]
+    UEnd(["Callback disconnected"])
+    U1 --> U2
+    U2 -->|"1"| U4 --> AI3
+    U2 -->|"no input, other<br/>key or error"| U5
+    AI3 -->|"error"| U8 --> UEnd
+    AI3 -->|"other outcomes"| UEnd
+    U5 -->|"true"| U6 --> UEnd
+    U5 -->|"false"| U7 --> UEnd
+  end
+  Dial --> U1
+  H0 <-.->|"runs"| AI3
+
+  subgraph RT["Reconciler follow-up, every 5 min"]
+    F0{"Within 24 h of<br/>first attempt?"}
+    F1{"callbackReached<br/>set by the call?"}
+    F2{"3 attempts made?"}
+    F3{"10 min since<br/>the call ended?"}
+    F4{"Case unchanged,<br/>number valid?"}
+    Expired(["Stop: hard limit"])
+    Reached(["Ledger REACHED"])
+    NotReached(["Ledger NOT_REACHED"])
+    Superseded(["Ledger SUPERSEDED<br/>or NOT_REACHED"])
+    F0 -->|"no"| Expired
+    F0 -->|"yes"| F1
+    F1 -->|"yes"| Reached
+    F1 -->|"no"| F2
+    F2 -->|"yes"| NotReached
+    F2 -->|"no"| F3
+    F3 -->|"not yet:<br/>next sweep"| F0
+    F3 -->|"yes"| F4
+    F4 -->|"no"| Superseded
+  end
+  Dial -->|"after the call ends"| F0
+  F4 -->|"yes: attempt n+1"| Dial
+
+  classDef ai fill:#f1e8fb,stroke:#6a1fb2,color:#000
+  classDef human fill:#eaf7ea,stroke:#2e7d32,color:#000
+  classDef lambda fill:#fff4e5,stroke:#c77700,color:#000
+  classDef stop fill:#f3f3f3,stroke:#666,color:#000
+  class AI1,AI2,AI3 ai
+  class T5,T6,T7,T8 human
+  class E1,R1,P1,P3,P4,Dial,DialErr,F0,F1,F2,F3,F4 lambda
+  class Disc,TEnd,Skip,Term,UEnd,Expired,Reached,NotReached,Superseded,HT stop
+  style HM fill:#faf6fe,stroke:#6a1fb2
+  style TF fill:#f5fbf5,stroke:#2e7d32
+  style CB fill:#fffaf2,stroke:#c77700
+  style OF fill:#f4f8fd,stroke:#1f6fb2
+  style RT fill:#fffaf2,stroke:#c77700
