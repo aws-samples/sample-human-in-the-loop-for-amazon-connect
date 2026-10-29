@@ -21,6 +21,7 @@ import {
   CreateApplicationDeploymentCommand,
   CreateContextVariableCommand,
   CreateFlowCommand,
+  CreateModalityCommand,
   GetApplicationBuildCommand,
   GetApplicationCommand,
   GetApplicationDeploymentCommand,
@@ -29,9 +30,12 @@ import {
   ListApplicationDeploymentsCommand,
   ListApplicationsCommand,
   ListContextVariablesCommand,
+  ListModalitiesCommand,
   UpdateApplicationCommand,
   UpdateApplicationDeploymentCommand,
   UpdateFlowCommand,
+  UpdateModalityCommand,
+  type ModalitySchema,
 } from 'amazon-connect-acxd-sdk';
 import { CfnEvent, respond } from '../shared/cfn-response';
 
@@ -43,6 +47,8 @@ interface Props {
   Environment: string;
   FlowJson: string;
   ContextVariables: string[];
+  /** Optional: custom modalities (id -> schema) the flow uses, created or updated before the flow. */
+  ModalitiesJson?: string;
 }
 
 interface FlowDefinition {
@@ -115,6 +121,23 @@ async function deploy(p: Props): Promise<Record<string, string>> {
       }),
     );
     log('created context variable', { name });
+  }
+
+  // Custom modalities (create or update), so the flow can reference them
+  if (p.ModalitiesJson) {
+    const modalities = JSON.parse(p.ModalitiesJson) as Record<string, ModalitySchema>;
+    const have = new Set<string | undefined>();
+    let nextToken: string | undefined;
+    do {
+      const page = await client.send(new ListModalitiesCommand({ nextToken }));
+      for (const m of page.items ?? []) have.add(m.modalityId);
+      nextToken = page.nextToken;
+    } while (nextToken);
+    for (const [modalityId, schema] of Object.entries(modalities)) {
+      if (have.has(modalityId)) await client.send(new UpdateModalityCommand({ modalityIdentifier: modalityId, schema }));
+      else await client.send(new CreateModalityCommand({ modalityId, schema }));
+      log(have.has(modalityId) ? 'updated modality' : 'created modality', { modalityId });
+    }
   }
 
   // Flow (create or update)

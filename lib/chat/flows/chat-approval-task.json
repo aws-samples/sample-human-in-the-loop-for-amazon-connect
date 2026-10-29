@@ -1,0 +1,47 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "90d24334-3e1c-4251-94c5-4bd43f87e3a9",
+  "Metadata": {},
+  "Actions": [
+    {
+      "Identifier": "90d24334-3e1c-4251-94c5-4bd43f87e3a9",
+      "Type": "UpdateContactTargetQueue",
+      "Parameters": {
+        "QueueId": "{{ApprovalsQueueArn}}"
+      },
+      "Transitions": {
+        "NextAction": "4b9d0822-c5d6-4ac4-a4c7-5f68114a9757",
+        "Errors": [
+          {
+            "NextAction": "e197ba84-d699-4757-9e78-300c77b7abc8",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "4b9d0822-c5d6-4ac4-a4c7-5f68114a9757",
+      "Type": "TransferContactToQueue",
+      "Parameters": {},
+      "Transitions": {
+        "NextAction": "e197ba84-d699-4757-9e78-300c77b7abc8",
+        "Errors": [
+          {
+            "NextAction": "e197ba84-d699-4757-9e78-300c77b7abc8",
+            "ErrorType": "QueueAtCapacity"
+          },
+          {
+            "NextAction": "e197ba84-d699-4757-9e78-300c77b7abc8",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "e197ba84-d699-4757-9e78-300c77b7abc8",
+      "Type": "DisconnectParticipant",
+      "Parameters": {},
+      "Transitions": {}
+    }
+  ]
+}

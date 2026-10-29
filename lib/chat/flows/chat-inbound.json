@@ -1,0 +1,480 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "f63c49ff-ec25-4ae0-ba13-07fe005f662e",
+  "Metadata": {},
+  "Actions": [
+    {
+      "Identifier": "f63c49ff-ec25-4ae0-ba13-07fe005f662e",
+      "Type": "UpdateFlowLoggingBehavior",
+      "Parameters": {
+        "FlowLoggingBehavior": "Enabled"
+      },
+      "Transitions": {
+        "NextAction": "6f5fe3b3-add2-47dc-97fa-9de7e248430f"
+      }
+    },
+    {
+      "Identifier": "6f5fe3b3-add2-47dc-97fa-9de7e248430f",
+      "Type": "UpdateContactData",
+      "Parameters": {
+        "LanguageCode": "en-GB"
+      },
+      "Transitions": {
+        "NextAction": "44ee1a70-70af-4715-b5b1-7a02aaee6972",
+        "Errors": [
+          {
+            "NextAction": "44ee1a70-70af-4715-b5b1-7a02aaee6972",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "44ee1a70-70af-4715-b5b1-7a02aaee6972",
+      "Type": "UpdateContactAttributes",
+      "Parameters": {
+        "Attributes": {
+          "reviewPending": "false",
+          "decisionReady": "false"
+        },
+        "TargetContact": "Current"
+      },
+      "Transitions": {
+        "NextAction": "b56e5068-4c6a-4b93-bd9e-cbf56831af1d",
+        "Errors": [
+          {
+            "NextAction": "b56e5068-4c6a-4b93-bd9e-cbf56831af1d",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "b56e5068-4c6a-4b93-bd9e-cbf56831af1d",
+      "Type": "ConnectParticipantWithAgenticCX",
+      "Parameters": {
+        "AgentConfiguration": {
+          "WorkspaceId": "{{AcxdWorkspaceId}}",
+          "ContextVariables": {
+            "resumeMode": "new"
+          },
+          "ApplicationId": "{{AcxdApplicationId}}",
+          "Alias": "{{AcxdAlias}}"
+        },
+        "SpeechRecognitionConfiguration": {
+          "SpeechRecognitionEngine": "AMAZON_AGENTIC_VOICE"
+        },
+        "AudioFillerConfiguration": {
+          "Enabled": false
+        }
+      },
+      "Transitions": {
+        "NextAction": "add0be63-9a14-4952-9ce7-74246964b0f0",
+        "Errors": [
+          {
+            "NextAction": "826e6459-6a33-4f39-935c-704759e90187",
+            "ErrorType": "NoMatchingError"
+          },
+          {
+            "NextAction": "add0be63-9a14-4952-9ce7-74246964b0f0",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "be289891-b71e-445c-8588-040a4329b9cc",
+            "ErrorType": "InputTimeLimitExceeded"
+          }
+        ],
+        "Conditions": [
+          {
+            "NextAction": "78f874d6-6e3c-471c-a39a-d7e2ce6500b9",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "Escalation"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "add0be63-9a14-4952-9ce7-74246964b0f0",
+      "Type": "Compare",
+      "Parameters": {
+        "ComparisonValue": "$.AgenticCX.ContextVariables.reviewNeeded"
+      },
+      "Transitions": {
+        "NextAction": "2de88d4a-efaa-4177-991d-45949ac52ed5",
+        "Errors": [
+          {
+            "NextAction": "2de88d4a-efaa-4177-991d-45949ac52ed5",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ],
+        "Conditions": [
+          {
+            "NextAction": "e94fd9f8-2890-4cff-b345-b7e9a1ce66f4",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "true"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "2de88d4a-efaa-4177-991d-45949ac52ed5",
+      "Type": "Compare",
+      "Parameters": {
+        "ComparisonValue": "$.AgenticCX.ContextVariables.handoff"
+      },
+      "Transitions": {
+        "NextAction": "78fbbfb7-523f-49fb-ad13-62212d536ee8",
+        "Errors": [
+          {
+            "NextAction": "78fbbfb7-523f-49fb-ad13-62212d536ee8",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ],
+        "Conditions": [
+          {
+            "NextAction": "78f874d6-6e3c-471c-a39a-d7e2ce6500b9",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "true"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "e94fd9f8-2890-4cff-b345-b7e9a1ce66f4",
+      "Type": "UpdateContactAttributes",
+      "Parameters": {
+        "Attributes": {
+          "summary": "$.AgenticCX.ContextVariables.summary",
+          "proposedAction": "$.AgenticCX.ContextVariables.proposedAction"
+        },
+        "TargetContact": "Current"
+      },
+      "Transitions": {
+        "NextAction": "b4d3e196-3337-4f10-aef3-b68bdf906a12",
+        "Errors": [
+          {
+            "NextAction": "b4d3e196-3337-4f10-aef3-b68bdf906a12",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "b4d3e196-3337-4f10-aef3-b68bdf906a12",
+      "Type": "InvokeLambdaFunction",
+      "Parameters": {
+        "LambdaFunctionARN": "{{CreateTaskFunctionArn}}",
+        "InvocationTimeLimitSeconds": "8",
+        "ResponseValidation": {
+          "ResponseType": "STRING_MAP"
+        }
+      },
+      "Transitions": {
+        "NextAction": "5c8fee92-d650-4faa-aa64-93a19e8da84a",
+        "Errors": [
+          {
+            "NextAction": "826e6459-6a33-4f39-935c-704759e90187",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "5c8fee92-d650-4faa-aa64-93a19e8da84a",
+      "Type": "UpdateContactAttributes",
+      "Parameters": {
+        "Attributes": {
+          "taskId": "$.External.taskId",
+          "reviewPending": "true"
+        },
+        "TargetContact": "Current"
+      },
+      "Transitions": {
+        "NextAction": "17c2e66d-b108-45d5-b0dd-2138f3bf5260",
+        "Errors": [
+          {
+            "NextAction": "17c2e66d-b108-45d5-b0dd-2138f3bf5260",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "17c2e66d-b108-45d5-b0dd-2138f3bf5260",
+      "Type": "Wait",
+      "Parameters": {
+        "TimeLimitSeconds": "{{WaitSeconds}}",
+        "Events": [
+          "CustomerReturned"
+        ]
+      },
+      "Transitions": {
+        "NextAction": "1a432bec-51f5-49d0-9adf-4b7b22e317b1",
+        "Errors": [
+          {
+            "NextAction": "1a432bec-51f5-49d0-9adf-4b7b22e317b1",
+            "ErrorType": "NoMatchingError"
+          }
+        ],
+        "Conditions": [
+          {
+            "NextAction": "0f631735-8234-4a27-b21b-5c6c2646109d",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "WaitCompleted"
+              ]
+            }
+          },
+          {
+            "NextAction": "1a432bec-51f5-49d0-9adf-4b7b22e317b1",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "CustomerReturned"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "1a432bec-51f5-49d0-9adf-4b7b22e317b1",
+      "Type": "Compare",
+      "Parameters": {
+        "ComparisonValue": "$.Attributes.decisionReady"
+      },
+      "Transitions": {
+        "NextAction": "1bf9c8ac-9a92-4604-bbca-6652b4d04ad2",
+        "Errors": [
+          {
+            "NextAction": "1bf9c8ac-9a92-4604-bbca-6652b4d04ad2",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ],
+        "Conditions": [
+          {
+            "NextAction": "2adc6874-830c-4184-bbff-9ad8e06d9632",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "true"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "1bf9c8ac-9a92-4604-bbca-6652b4d04ad2",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "Your request is still with our specialist team. I'll update you here as soon as they've decided."
+      },
+      "Transitions": {
+        "NextAction": "17c2e66d-b108-45d5-b0dd-2138f3bf5260",
+        "Errors": [
+          {
+            "NextAction": "17c2e66d-b108-45d5-b0dd-2138f3bf5260",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "2adc6874-830c-4184-bbff-9ad8e06d9632",
+      "Type": "Compare",
+      "Parameters": {
+        "ComparisonValue": "$.Attributes.decision"
+      },
+      "Transitions": {
+        "NextAction": "bb8f1f77-4bbf-448e-9651-61b772b07170",
+        "Errors": [
+          {
+            "NextAction": "bb8f1f77-4bbf-448e-9651-61b772b07170",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ],
+        "Conditions": [
+          {
+            "NextAction": "78f874d6-6e3c-471c-a39a-d7e2ce6500b9",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "take_over"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "bb8f1f77-4bbf-448e-9651-61b772b07170",
+      "Type": "ConnectParticipantWithAgenticCX",
+      "Parameters": {
+        "AgentConfiguration": {
+          "WorkspaceId": "{{AcxdWorkspaceId}}",
+          "ContextVariables": {
+            "summary": "$.Attributes.summary",
+            "proposedAction": "$.Attributes.proposedAction",
+            "resumeMode": "chat",
+            "decision": "$.Attributes.decision",
+            "note": "$.Attributes.note"
+          },
+          "ApplicationId": "{{AcxdApplicationId}}",
+          "Alias": "{{AcxdAlias}}"
+        },
+        "SpeechRecognitionConfiguration": {
+          "SpeechRecognitionEngine": "AMAZON_AGENTIC_VOICE"
+        },
+        "AudioFillerConfiguration": {
+          "Enabled": false
+        }
+      },
+      "Transitions": {
+        "NextAction": "78fbbfb7-523f-49fb-ad13-62212d536ee8",
+        "Errors": [
+          {
+            "NextAction": "826e6459-6a33-4f39-935c-704759e90187",
+            "ErrorType": "NoMatchingError"
+          },
+          {
+            "NextAction": "78fbbfb7-523f-49fb-ad13-62212d536ee8",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "be289891-b71e-445c-8588-040a4329b9cc",
+            "ErrorType": "InputTimeLimitExceeded"
+          }
+        ],
+        "Conditions": [
+          {
+            "NextAction": "78f874d6-6e3c-471c-a39a-d7e2ce6500b9",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "Escalation"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "0f631735-8234-4a27-b21b-5c6c2646109d",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "Our specialists are taking longer than usual, so I'm connecting you with a member of our team."
+      },
+      "Transitions": {
+        "NextAction": "78f874d6-6e3c-471c-a39a-d7e2ce6500b9",
+        "Errors": [
+          {
+            "NextAction": "78f874d6-6e3c-471c-a39a-d7e2ce6500b9",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "78f874d6-6e3c-471c-a39a-d7e2ce6500b9",
+      "Type": "UpdateContactTargetQueue",
+      "Parameters": {
+        "QueueId": "{{HandoffQueueArn}}"
+      },
+      "Transitions": {
+        "NextAction": "0d833cf6-2930-4717-b0e9-28f038521de5",
+        "Errors": [
+          {
+            "NextAction": "d7702b5b-c0a3-42be-ad0d-69d3ff64da7e",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "0d833cf6-2930-4717-b0e9-28f038521de5",
+      "Type": "TransferContactToQueue",
+      "Parameters": {},
+      "Transitions": {
+        "NextAction": "78fbbfb7-523f-49fb-ad13-62212d536ee8",
+        "Errors": [
+          {
+            "NextAction": "d7702b5b-c0a3-42be-ad0d-69d3ff64da7e",
+            "ErrorType": "QueueAtCapacity"
+          },
+          {
+            "NextAction": "d7702b5b-c0a3-42be-ad0d-69d3ff64da7e",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "d7702b5b-c0a3-42be-ad0d-69d3ff64da7e",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "Sorry, no one is available right now. Please start a new chat later."
+      },
+      "Transitions": {
+        "NextAction": "78fbbfb7-523f-49fb-ad13-62212d536ee8",
+        "Errors": [
+          {
+            "NextAction": "78fbbfb7-523f-49fb-ad13-62212d536ee8",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "826e6459-6a33-4f39-935c-704759e90187",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "Sorry, something went wrong on our side. Please start a new chat and we'll sort it out."
+      },
+      "Transitions": {
+        "NextAction": "78fbbfb7-523f-49fb-ad13-62212d536ee8",
+        "Errors": [
+          {
+            "NextAction": "78fbbfb7-523f-49fb-ad13-62212d536ee8",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "be289891-b71e-445c-8588-040a4329b9cc",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "This chat was closed because it was inactive. Start a new chat any time."
+      },
+      "Transitions": {
+        "NextAction": "78fbbfb7-523f-49fb-ad13-62212d536ee8",
+        "Errors": [
+          {
+            "NextAction": "78fbbfb7-523f-49fb-ad13-62212d536ee8",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "78fbbfb7-523f-49fb-ad13-62212d536ee8",
+      "Type": "DisconnectParticipant",
+      "Parameters": {},
+      "Transitions": {}
+    }
+  ]
+}
