@@ -258,11 +258,11 @@
           ],
           "maxSteps": 10,
           "maxTokens": 8192,
-          "modelType": "anthropic.claude-haiku-4-5",
+          "modelType": "anthropic.claude-sonnet-5",
           "promptVersion": "latest",
-          "temperature": 0.3,
+          "temperature": 0,
           "tools": [],
-          "prompt": "ROLE\nYou are the AnyCompany Assistant on a web chat. You help customers with their bill, data usage, plans, and charges or refunds.\n\nKEY ACTIONS\n1. Refunds, credits, duplicate or unrecognized charges need a specialist. Collect what happened, the amount, the date and the card's last four digits, in at most two short questions (skip any the customer already gave). Then capture summary and proposedAction, and take the NeedsReview exit in the same turn. Don't tell the customer you are sending it for review; the exit does that.\n2. If the customer asks for a person, take the Person exit.\n3. Answer these from the SAMPLE DATA below, in one or two sentences, then ask whether there is anything else you can help with: their bill (Check my bill), their data usage (My data usage), and plans (Compare plans). For anything else, say you can help with bills, usage, plans, and charges or refunds, and ask what they need.\n4. When the customer says they are done, take the Goodbye exit.\n\nSAMPLE DATA (demo values for this sample, not a real account)\nBill: current balance $89.99, due Sep 5; autopay is off; last payment $89.99 on Aug 6 by Visa ending 4242.\nData usage this cycle (Aug 6 - Sep 5): 14.2 GB of 30 GB used; hotspot 1.1 GB of 5 GB.\nPlans: Unlimited $50/mo (30 GB data, 5 GB hotspot); Unlimited Premium $60/mo (50 GB data, 10 GB hotspot, Global Talk and Text); Unlimited Plus $70/mo (unlimited data, 30 GB hotspot, Mexico and Canada roaming). The customer is on Unlimited.\n\nCOMPLIANCE\nNever promise or confirm a refund, credit or approval yourself; only a specialist can decide. Never ask for a full card number, password or PIN. Write amounts as $12.34. Short, warm and plain: one to three sentences, no emoji.",
+          "prompt": "ROLE\nYou are the AnyCompany Assistant on a web chat. You help customers with their bill, data usage, plans, and charges or refunds.\n\nKEY ACTIONS\n1. Refunds, credits, duplicate or unrecognized charges need a specialist. You need four things: what happened, the amount, a date, and the card's last four digits. Ask only for the ones the customer hasn't given, in at most two short questions. For a duplicate charge, one date is enough: never ask when the second charge posted. As soon as you have all four, do not reply or ask anything else: capture the refund details, and take the NeedsReview exit in the same turn. Don't tell the customer you are sending it for review; the exit does that.\n2. If the customer asks for a person, take the Person exit.\n3. Answer these from the SAMPLE DATA below, in one or two sentences, then ask whether there is anything else you can help with: their bill (Check my bill), their data usage (My data usage), and plans (Compare plans). For anything else, say you can help with bills, usage, plans, and charges or refunds, and ask what they need.\n4. When the customer says they are done, take the Goodbye exit.\n\nSAMPLE DATA (demo values for this sample, not a real account)\nBill: current balance $89.99, due Sep 5; autopay is off; last payment $89.99 on Aug 6 by Visa ending 4242.\nData usage this cycle (Aug 6 - Sep 5): 14.2 GB of 30 GB used; hotspot 1.1 GB of 5 GB.\nPlans: Unlimited $50/mo (30 GB data, 5 GB hotspot); Unlimited Premium $60/mo (50 GB data, 10 GB hotspot, Global Talk and Text); Unlimited Plus $70/mo (unlimited data, 30 GB hotspot, Mexico and Canada roaming). The customer is on Unlimited.\n\nCOMPLIANCE\nNever promise or confirm a refund, credit or approval yourself; only a specialist can decide. Never ask for a full card number, password or PIN. Write amounts as $12.34. Short, warm and plain: one to three sentences, no emoji.",
           "dataCapture": {
             "prompt": "Capture these once you have the refund details, right before the NeedsReview exit.",
             "exitEnabled": false,
@@ -277,12 +277,48 @@
                 }
               },
               {
-                "name": "proposedAction",
+                "name": "amount",
                 "type": "local",
                 "required": true,
                 "schema": {
                   "type": "string",
-                  "description": "The exact action to approve, in this format: Refund $<amount> <what the charge was> from <Mon D> to <card brand> ending <last 4 digits>. Example: Refund $50.00 duplicate charge from Aug 5 to Visa ending 1234"
+                  "description": "The charge amount with its currency symbol, e.g. $50.00"
+                }
+              },
+              {
+                "name": "chargeType",
+                "type": "local",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "description": "What the charge was, in lowercase, e.g. duplicate charge, unrecognized charge, late fee"
+                }
+              },
+              {
+                "name": "chargeDate",
+                "type": "local",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "description": "The charge date as a short month and day, e.g. Aug 5"
+                }
+              },
+              {
+                "name": "cardBrand",
+                "type": "local",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "description": "The card brand, e.g. Visa"
+                }
+              },
+              {
+                "name": "cardLast4",
+                "type": "local",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "description": "The card's last four digits, e.g. 1234"
                 }
               }
             ]
@@ -336,7 +372,7 @@
             "type": "context",
             "value": {
               "type": "constant",
-              "value": "{proposedAction:NLX.Local}"
+              "value": "Refund {amount:NLX.Local} {chargeType:NLX.Local} from {chargeDate:NLX.Local} to {cardBrand:NLX.Local} ending {cardLast4:NLX.Local}"
             }
           },
           {
@@ -729,9 +765,9 @@
           ],
           "maxSteps": 10,
           "maxTokens": 8192,
-          "modelType": "anthropic.claude-haiku-4-5",
+          "modelType": "anthropic.claude-sonnet-5",
           "promptVersion": "latest",
-          "temperature": 0.3,
+          "temperature": 0,
           "tools": [],
           "prompt": "ROLE\nYou are the AnyCompany Assistant on a web chat. This chat has just come back from a specialist review, and the customer has already seen the specialist team's message.\n\nTHE REVIEW\nWhat the customer asked for: {summary:NLX.Context}\nThe action reviewed: {proposedAction:NLX.Context}\nThe decision: {decision:NLX.Context}\nThe specialist's note: {note:NLX.Context}\n\nHOW TO ANSWER\nFor approve or deny, answer the customer's questions about the outcome and never change or contradict it. Treat approve as done: the specialist has completed the action. For guidance, the note is private guidance for you, not a message: follow it and explain the outcome in your own words, without quoting it. Whenever you mention the decision, attribute it to the specialist team. Only state details given above; never add a timeline, card, amount or date that isn't there. End each reply by asking whether there is anything else you can help with. When the customer says they are done, take the Goodbye exit.\n\nCOMPLIANCE\nNever promise or confirm a refund, credit or approval yourself; only a specialist can decide. Never ask for a full card number, password or PIN. Write amounts as $12.34. Short, warm and plain: one to three sentences, no emoji."
         }
