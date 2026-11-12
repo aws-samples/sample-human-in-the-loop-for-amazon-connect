@@ -211,3 +211,42 @@ export const TAGS: Record<string, string> = {
   Project: PROJECT_PREFIX,
   Purpose: 'hitl-refund-approval-demo',
 };
+
+// ---------------------------------------------------------------------------
+// Optional chat variant (ConnectHitlChat). Deploy with `-c chat=true`; see README "Chat variant".
+// ---------------------------------------------------------------------------
+
+/** CloudFormation stack name for the chat variant. */
+export const CHAT_STACK_NAME = 'ConnectHitlChat';
+
+/**
+ * Chat variant: same approver and Billing Approvals queue as voice. The decision is recorded on the
+ * task (task template fields) rather than on a case, and the chat resumes on the task-completed event.
+ */
+export const CHAT = {
+  /** Agentic CX Designer application for chat, created by hand like hitl-app (README step 2). */
+  acxdApplicationName: 'hitl-chat-app',
+  flowId: 'HITLchat',
+  /**
+   * Context variables the chat AI agent uses (at most 10 per Agentic CX block). The request (summary,
+   * proposedAction) leaves the block on its Default exit with reviewNeeded=true; the decision comes back
+   * in on the resume block.
+   */
+  contextVariables: ['summary', 'proposedAction', 'reviewNeeded', 'handoff', 'resumeMode', 'decision', 'note'],
+  inboundFlowName: 'HITL-Chat-Inbound',
+  approvalTaskFlowName: 'HITL-Chat-Approval-Task',
+  taskTemplateName: 'HITL Chat Approval',
+  /** Task template fields the approver sets. The resume function reads them by these names. */
+  decisionField: 'Decision',
+  noteField: 'Note',
+  /** Contact tag on every approval task this variant creates. The task-completed rule matches on it. */
+  taskTag: { key: 'hitl-approval', value: 'chat' },
+  /** Queue a chat goes to when the approver chooses Take over. Assign it to a chat routing profile. */
+  handoffQueueName: 'HITL-Chat-Handoff',
+  /** Decision field options on the task template. take_over hands the chat to a person. */
+  decisions: ['approve', 'deny', 'guidance', 'take_over'],
+  /** How long the chat waits for the approver before telling the customer it's taking longer. */
+  waitSeconds: 900,
+  /** Chat state in DynamoDB (request, decision, task claim) expires after this. */
+  stateTtlHours: 24,
+} as const;

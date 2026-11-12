@@ -14,11 +14,13 @@
     "diff": "cdk diff",
     "deploy": "cdk deploy",
     "destroy": "cdk destroy",
-    "cdk": "cdk"
+    "cdk": "cdk",
+    "serve:chat": "node scripts/serve-chat.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-connect": "3.1152.0",
     "@aws-sdk/client-connectcases": "3.1152.0",
+    "@aws-sdk/client-connectparticipant": "3.1152.0",
     "@aws-sdk/client-dynamodb": "3.1152.0",
     "@aws-sdk/client-secrets-manager": "3.1152.0",
     "@aws-sdk/lib-dynamodb": "3.1152.0",
@@ -28,6 +30,7 @@
     "constructs": "10.8.1"
   },
   "devDependencies": {
+    "@amazon-connect-touchpoint/web": "1.0.4",
     "@types/aws-lambda": "8.10.164",
     "@types/node": "26.6.5",
     "aws-cdk": "2.1145.0",

@@ -3,6 +3,7 @@ cdk.out
 *.js
 *.d.ts
 !jest.config.js
+!web/**/*.js
 .agents/
 .DS_Store
 .env
@@ -10,3 +11,4 @@ cdk.out
 .protoshield
 .holmes
 .agents
+cdk-outputs.json

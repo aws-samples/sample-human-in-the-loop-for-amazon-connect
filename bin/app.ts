@@ -4,8 +4,9 @@
 
 import { App, Tags, Validations } from 'aws-cdk-lib';
 import { AwsSolutionsChecks } from 'cdk-nag';
-import { AGENT_STACK_NAME, REGION, STACK_NAME, TAGS } from '../lib/config';
+import { AGENT_STACK_NAME, CHAT_STACK_NAME, REGION, STACK_NAME, TAGS } from '../lib/config';
 import { HitlAgentStack } from '../lib/hitl-agent-stack';
+import { HitlChatStack } from '../lib/hitl-chat-stack';
 import { HitlDemoStack } from '../lib/hitl-demo-stack';
 
 const app = new App();
@@ -32,6 +33,15 @@ new HitlAgentStack(app, AGENT_STACK_NAME, {
   description: `Human-in-the-loop refund approval demo on Amazon Connect: AI agent, flows, phone number, callback. ${DATA_PROTECTION_NOTE}`,
   contactCenter,
 });
+
+// Optional: the chat variant (README "Chat variant"). Only synthesized with `-c chat=true`.
+if (app.node.tryGetContext('chat') === 'true') {
+  new HitlChatStack(app, CHAT_STACK_NAME, {
+    env,
+    description: `Human-in-the-loop refund approval demo on Amazon Connect: chat variant. ${DATA_PROTECTION_NOTE}`,
+    contactCenter,
+  });
+}
 
 for (const [key, value] of Object.entries(TAGS)) {
   Tags.of(app).add(key, value);

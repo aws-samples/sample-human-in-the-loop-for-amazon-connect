@@ -135,6 +135,8 @@ administrator.
      application by this name and deploys the AI conversation into it.
    - **Everything else:** leave as it is, including the language. Step 3 sets the
      application to English (United Kingdom) only, to match the voice.
+   - **Chat variant (optional):** create a second application, `hitl-chat-app`, in the
+     same workspace. See [Chat variant](#chat-variant-optional).
 5. **Create a programmatic user.** Go to **Workspace > Users > API Access** and add a
    new user.
    - **Name:** `hitl-deploy`
@@ -239,6 +241,91 @@ only; do not edit or rotate them.
    **Approved credit (£)**. Choose **Save**.
 4. If the caller is waiting, the AI agent tells them the outcome straight away.
    Otherwise they get a callback.
+
+## Chat variant (optional)
+
+The same pattern in web chat, with the same approver and Billing Approvals queue. Human-in-the-loop
+works with either cases or tasks: voice holds the decision on a case, and the chat variant records it
+on the task itself, in **Decision** and **Note** fields from a task template. It is a separate stack,
+`ConnectHitlChat`, and changes nothing in the voice stacks.
+
+How a chat works:
+
+1. **Pause.** The AI agent (`HITLchat` in `hitl-chat-app`) handles a refund request, such as a
+   duplicate charge. It can't approve refunds, so once it has the details it sets a summary and the
+   exact proposed action as context variables (plus `reviewNeeded=true`), tells the customer it has
+   sent the request to the specialist team, and ends its turn, so the Agentic CX block exits through
+   **Default** with them. The message carries a live status card (the `ReviewStatus` modality). The
+   flow saves the details as contact attributes, creates the task from the template, and holds the
+   chat in a **Wait** block. The customer stays in the conversation. It doesn't use an escalate node:
+   in chat, a session that has escalated exits **Escalation** again straight after re-entry, so the
+   AI agent couldn't carry on.
+2. **Decision.** When the approver completes the task, the task-completed contact event in Amazon
+   EventBridge invokes the resume function. It reads the decision from the task, posts it into the
+   chat as a custom bot participant, and leaves, which releases the Wait block.
+3. **Resume.** As in voice, the flow re-enters the Agentic CX block with the decision and the
+   approver's note as context variables. In chat the block starts only when it receives a message from
+   the customer's side, so the web page sends a hidden choice through the Touchpoint SDK once the
+   decision is in, and the AI agent carries on without the customer typing.
+
+The create-task function tags each approval task `hitl-approval=chat`, and the EventBridge rule only
+matches completed tasks with that tag, so other tasks in the instance never invoke the resume function.
+Each task is claimed once with a conditional write to DynamoDB, so a retried event can't resume the
+chat twice.
+
+| Decision | What the customer sees |
+|----------|------------------------|
+| `approve` | "Good news: our specialist team has approved your request: …", then the AI agent answers follow-ups |
+| `deny` | "Our specialist team reviewed your request (…) and was not able to approve it.", then follow-ups |
+| `guidance` | The AI agent explains the outcome, following the note |
+| `take_over` | The chat moves to the `HITL-Chat-Handoff` queue for a person |
+
+The greeting's **Check my bill**, **My data usage** and **Compare plans** chips are answered from
+sample data in the AI agent's prompt (`lib/chat/acxd/hitl-chat-flow.json`), the same way the voice flow
+uses a fixed customer and bill. **Talk to a person** hands the chat to the handoff queue.
+
+If the approver hasn't decided within 15 minutes (`CHAT.waitSeconds`), the chat moves to the
+handoff queue too.
+
+### Deploy
+
+After step 1 and step 2 (with the `hitl-chat-app` application created). Step 3 (the voice AI agent,
+flows and phone number) is not needed for chat, so you can try chat without claiming a phone number.
+
+```bash
+npx cdk deploy ConnectHitlDemo ConnectHitlChat -c chat=true --outputs-file cdk-outputs.json
+```
+
+Include `ConnectHitlDemo`: with `-c chat=true` it publishes one more output (its hours of operation,
+for the handoff queue) that the chat stack reads. Deploying the chat stack on its own, or with
+`--exclusively`, fails with "Fn::GetStackOutput references output … but this output was not found".
+
+It creates the `HITLchat` flow (and its two custom modalities, `QuickReplies` and `ReviewStatus`) in
+`hitl-chat-app`, the `HITL-Chat-Inbound` and `HITL-Chat-Approval-Task` contact flows, the
+`HITL Chat Approval` task template, the `HITL-Chat-Handoff` queue, two Lambda functions (task
+creation and resume), a DynamoDB table and the task-completed EventBridge rule. Add `-c chat=true` to
+every later `cdk` command, including `destroy --all`, or the chat stack is left out.
+
+To try **Take over**, add `HITL-Chat-Handoff` to a routing profile with the chat channel and assign
+it to a user. The approver's routing profile is task-only.
+
+### Test
+
+1. Serve the sample page with the same AWS credentials you deployed with (for example
+   `AWS_PROFILE=<your-profile> npm run serve:chat`), then open <http://localhost:8080>. It reads the
+   instance, region and flow from `cdk-outputs.json`.
+2. Sign in to the agent workspace as `hitl.approver` and set your status to **Available**.
+3. Open the chat and ask for a refund: "I was charged twice in August, $89.99 on Aug 6 to my Visa
+   4242. Please refund the duplicate." The AI agent says it has sent this to the specialist team, and
+   the **With a specialist** card appears.
+4. Accept the task. The description has the proposed action and summary. Set **Decision** and
+   **Note**, then complete the task. The card changes to **Reviewed by a specialist**, the decision
+   appears in the chat, and the AI agent answers follow-ups (try "Which card did it go to?").
+
+The stack has no public endpoint. `serve-chat.mjs` runs on your machine, listens on localhost only,
+and starts chats (`StartChatContact`) and reads their status (`GetContactAttributes`) with your own AWS
+credentials, so your identity needs those two permissions on the instance. For a real website, start
+chats from your own authenticated backend.
 
 ## Reference
 
@@ -368,6 +455,9 @@ from **API Keys > Generate API key**. In Secrets Manager, open
 ```bash
 npx cdk destroy --all
 ```
+
+If you deployed the chat variant, add `-c chat=true` (`npx cdk destroy --all -c chat=true`), or the
+chat stack is left behind and blocks deleting step 1.
 
 Before you destroy, delete the `hitl-deploy` programmatic user in Agentic CX designer
 (**Workspace > Users > API Access**).

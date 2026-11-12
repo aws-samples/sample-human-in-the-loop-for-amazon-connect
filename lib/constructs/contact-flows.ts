@@ -98,10 +98,10 @@ export class ContactFlows extends Construct {
   }
 }
 
-/** Fills a flow template's {{Placeholders}} and the voice and language settings. */
-function render(file: string, values: Record<string, string>): string {
+/** Fills a flow template's {{Placeholders}} and the voice and language settings. `dir` is relative to lib/constructs. */
+export function render(file: string, values: Record<string, string>, dir = '../flows'): string {
   // Compact the JSON first, then substitute (values may be CDK tokens).
-  let content = JSON.stringify(JSON.parse(readFileSync(join(__dirname, '../flows', file), 'utf8')));
+  let content = JSON.stringify(JSON.parse(readFileSync(join(__dirname, dir, file), 'utf8')));
   content = content
     .split('"en-GB"').join(JSON.stringify(ACXD_LOCALE))
     .split('"AMY"').join(JSON.stringify(VOICE.name))

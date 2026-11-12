@@ -21,6 +21,16 @@ import { ACXD, ACXD_API_KEY_SECRET_NAME, ACXD_APPLICATION_NAME, ACXD_LOCALE, ACX
 export interface AcxdAppProps {
   /** The step 1 secret holding the API key and workspace ID, encrypted with a customer managed key. */
   readonly secret: secretsmanager.ISecret;
+  /** Application to deploy into. Default: ACXD_APPLICATION_NAME (the voice app). */
+  readonly applicationName?: string;
+  /** Flow definition file under lib/. Default: acxd/hitl-main-flow.json. */
+  readonly flowFile?: string;
+  /** Expected flowId in the flow file. Default: ACXD.flowId. */
+  readonly flowId?: string;
+  /** Context variables to create. Default: ACXD.contextVariables. */
+  readonly contextVariables?: readonly string[];
+  /** Custom modalities (id -> JSON schema) the flow uses, created or updated before the flow. Default: none. */
+  readonly modalities?: Record<string, unknown>;
 }
 
 /**
@@ -83,8 +93,10 @@ export class AcxdApp extends Construct {
       bundling: { minify: true, sourceMap: false, externalModules: [] },
     });
 
-    const flow = JSON.parse(readFileSync(join(__dirname, '../acxd/hitl-main-flow.json'), 'utf8')) as { flowId: string };
-    if (flow.flowId !== ACXD.flowId) throw new Error(`hitl-main-flow.json flowId must be ${ACXD.flowId}`);
+    const flowFile = props.flowFile ?? 'acxd/hitl-main-flow.json';
+    const flowId = props.flowId ?? ACXD.flowId;
+    const flow = JSON.parse(readFileSync(join(__dirname, '..', flowFile), 'utf8')) as { flowId: string };
+    if (flow.flowId !== flowId) throw new Error(`${flowFile} flowId must be ${flowId}`);
 
     const deployment = new CustomResource(this, 'Deployment', {
       serviceToken: fn.functionArn,
@@ -92,10 +104,11 @@ export class AcxdApp extends Construct {
       properties: {
         SecretId: ACXD_API_KEY_SECRET_NAME,
         WorkspaceName: ACXD_WORKSPACE_NAME,
-        ApplicationName: ACXD_APPLICATION_NAME,
+        ApplicationName: props.applicationName ?? ACXD_APPLICATION_NAME,
         Locale: ACXD_LOCALE,
         Environment: ACXD.environment,
-        ContextVariables: [...ACXD.contextVariables],
+        ContextVariables: [...(props.contextVariables ?? ACXD.contextVariables)],
+        ...(props.modalities ? { ModalitiesJson: JSON.stringify(props.modalities) } : {}),
         // Passed as one string so numbers in the flow are not turned into strings.
         FlowJson: JSON.stringify(flow),
         // Re-runs the deployment when the handler code changes, not just the flow.
