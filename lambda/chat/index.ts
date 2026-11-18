@@ -148,6 +148,9 @@ export const resumeHandler = async (event: EventBridgeEvent<string, ContactEvent
 
   const chat = (await connect.send(new DescribeContactCommand({ InstanceId: INSTANCE_ID, ContactId: chatId }))).Contact;
   if (chat?.DisconnectTimestamp) return skip('chat already ended', logCtx);
+  // The flow clears reviewPending when the Wait times out and the chat moves to a person. A decision
+  // after that must not post into their chat or trigger the page's resume. Re-read just before posting.
+  if ((await chatAttributes(chatId)).reviewPending !== 'true') return skip('chat no longer waiting for review', logCtx);
 
   // Stage the decision before releasing the Wait: the flow reads decisionReady and decision, and
   // passes decision and note to the AI agent as context variables when it re-enters the block.
