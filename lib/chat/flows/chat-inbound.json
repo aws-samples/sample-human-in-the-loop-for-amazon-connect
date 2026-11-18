@@ -230,7 +230,7 @@
         ],
         "Conditions": [
           {
-            "NextAction": "0f631735-8234-4a27-b21b-5c6c2646109d",
+            "NextAction": "88cacc2d-4aa0-4f80-9cea-5ba8ca74ecfd",
             "Condition": {
               "Operator": "Equals",
               "Operands": [
@@ -246,6 +246,25 @@
                 "CustomerReturned"
               ]
             }
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "88cacc2d-4aa0-4f80-9cea-5ba8ca74ecfd",
+      "Type": "UpdateContactAttributes",
+      "Parameters": {
+        "Attributes": {
+          "reviewPending": "false"
+        },
+        "TargetContact": "Current"
+      },
+      "Transitions": {
+        "NextAction": "0f631735-8234-4a27-b21b-5c6c2646109d",
+        "Errors": [
+          {
+            "NextAction": "0f631735-8234-4a27-b21b-5c6c2646109d",
+            "ErrorType": "NoMatchingError"
           }
         ]
       }

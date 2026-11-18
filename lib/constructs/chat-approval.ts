@@ -266,7 +266,7 @@ export class ChatFlows extends Construct {
         AcxdAlias: props.acxd.deploymentAlias,
         CreateTaskFunctionArn: backend.createTask.functionArn,
         HandoffQueueArn: this.handoffQueueArn,
-        WaitSeconds: String(CHAT.waitSeconds),
+        WaitSeconds: String(waitSeconds(this)),
       },
     );
 
@@ -295,4 +295,13 @@ export class ChatFlows extends Construct {
         'The instance and task template are named explicitly.',
     );
   }
+}
+
+/** CHAT.waitSeconds, or `-c chatWaitSeconds=<n>` (60 or more) to try the timeout path without waiting 15 minutes. */
+function waitSeconds(scope: Construct): number {
+  const v = scope.node.tryGetContext('chatWaitSeconds');
+  if (v === undefined) return CHAT.waitSeconds;
+  const n = Number(v);
+  if (!Number.isInteger(n) || n < 60) throw new Error(`chatWaitSeconds must be a whole number of seconds, 60 or more (got ${v})`);
+  return n;
 }

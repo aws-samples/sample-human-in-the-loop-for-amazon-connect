@@ -285,7 +285,9 @@ sample data in the AI agent's prompt (`lib/chat/acxd/hitl-chat-flow.json`), the 
 uses a fixed customer and bill. **Talk to a person** hands the chat to the handoff queue.
 
 If the approver hasn't decided within 15 minutes (`CHAT.waitSeconds`), the chat moves to the
-handoff queue too.
+handoff queue too. A decision made after that isn't posted: the flow clears `reviewPending` on the
+timeout, and the resume function skips a chat that is no longer waiting, so the decision stays on the
+task for the person who has the chat. To try this path sooner, deploy with `-c chatWaitSeconds=60`.
 
 ### Deploy
 
