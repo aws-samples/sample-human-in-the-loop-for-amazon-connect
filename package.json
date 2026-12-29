@@ -25,7 +25,7 @@
     "@aws-sdk/client-secrets-manager": "3.1152.0",
     "@aws-sdk/lib-dynamodb": "3.1152.0",
     "amazon-connect-acxd-sdk": "0.2.0",
-    "aws-cdk-lib": "2.273.0",
+    "aws-cdk-lib": "2.280.0",
     "cdk-nag": "3.0.2",
     "constructs": "10.8.1"
   },
